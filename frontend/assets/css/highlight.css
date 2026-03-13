@@ -112,12 +112,206 @@
     animation: fadeSlideIn 0.4s ease;
 }
 
-/* WHERE step: dim non-matching rows (for later sections) */
+/* ============================================================
+   Semantic Execution-Order Steps (used by slides 03+)
+   ============================================================ */
+
+/* Shared transition for cells */
+.exec-demo-table [data-exec-cell] {
+    transition: background-color 0.4s ease, opacity 0.4s ease;
+}
+
+/* --- FROM: table identified, all rows available --- */
+.sql-exec-demo.exec-step-from .exec-demo-table {
+    box-shadow: 0 0 0 4px var(--color-table), 0 4px 20px rgba(5, 150, 105, 0.25);
+    border-color: var(--color-table);
+}
+.sql-exec-demo.exec-step-from [data-exec-row] td {
+    background-color: rgba(5, 150, 105, 0.1) !important;
+}
+.sql-exec-demo.exec-step-from .exec-step-label-from {
+    display: block !important;
+    animation: fadeSlideIn 0.4s ease;
+}
+
+/* --- WHERE: filter rows --- */
 .sql-exec-demo.exec-step-where [data-exec-row]:not(.exec-row-match) td {
     opacity: 0.25;
     background-color: transparent !important;
 }
-
 .sql-exec-demo.exec-step-where [data-exec-row].exec-row-match td {
     background-color: rgba(220, 38, 38, 0.1) !important;
+}
+.sql-exec-demo.exec-step-where .exec-step-label-where {
+    display: block !important;
+    animation: fadeSlideIn 0.4s ease;
+}
+.sql-exec-demo.exec-step-where .exec-step-label-from {
+    display: none !important;
+}
+
+/* --- SELECT * (all columns) --- */
+.sql-exec-demo.exec-step-select-all [data-exec-col] {
+    background-color: #FEF08A !important;
+    box-shadow: inset 0 -3px 0 var(--color-star);
+}
+.sql-exec-demo.exec-step-select-all [data-exec-cell] {
+    background-color: rgba(217, 119, 6, 0.12) !important;
+}
+.sql-exec-demo.exec-step-select-all .exec-step-label-select-all {
+    display: block !important;
+    animation: fadeSlideIn 0.4s ease;
+}
+.sql-exec-demo.exec-step-select-all .exec-step-label-from,
+.sql-exec-demo.exec-step-select-all .exec-step-label-where {
+    display: none !important;
+}
+
+/* --- SELECT specific columns --- */
+.sql-exec-demo.exec-step-select-cols [data-exec-col="selected"] {
+    background-color: #DBEAFE !important;
+    box-shadow: inset 0 -3px 0 var(--color-column, #3B82F6);
+}
+.sql-exec-demo.exec-step-select-cols [data-exec-cell="selected"] {
+    background-color: rgba(59, 130, 246, 0.12) !important;
+}
+.sql-exec-demo.exec-step-select-cols [data-exec-col]:not([data-exec-col="selected"]),
+.sql-exec-demo.exec-step-select-cols [data-exec-cell]:not([data-exec-cell="selected"]) {
+    opacity: 0.25;
+}
+.sql-exec-demo.exec-step-select-cols .exec-step-label-select-cols {
+    display: block !important;
+    animation: fadeSlideIn 0.4s ease;
+}
+.sql-exec-demo.exec-step-select-cols .exec-step-label-from,
+.sql-exec-demo.exec-step-select-cols .exec-step-label-where,
+.sql-exec-demo.exec-step-select-cols .exec-step-label-join,
+.sql-exec-demo.exec-step-select-cols .exec-step-label-join2,
+.sql-exec-demo.exec-step-select-cols .exec-step-label-join3 {
+    display: none !important;
+}
+
+/* --- GROUP BY: color-code groups --- */
+.sql-exec-demo.exec-step-group [data-exec-group="1"] td {
+    background-color: rgba(59, 130, 246, 0.15) !important;
+}
+.sql-exec-demo.exec-step-group [data-exec-group="2"] td {
+    background-color: rgba(5, 150, 105, 0.15) !important;
+}
+.sql-exec-demo.exec-step-group [data-exec-group="3"] td {
+    background-color: rgba(217, 119, 6, 0.15) !important;
+}
+.sql-exec-demo.exec-step-group .exec-step-label-group {
+    display: block !important;
+    animation: fadeSlideIn 0.4s ease;
+}
+.sql-exec-demo.exec-step-group .exec-step-label-from {
+    display: none !important;
+}
+
+/* --- HAVING: filter groups --- */
+.sql-exec-demo.exec-step-having [data-exec-row]:not(.exec-group-match) td {
+    opacity: 0.25;
+    background-color: transparent !important;
+}
+.sql-exec-demo.exec-step-having [data-exec-row].exec-group-match td {
+    background-color: rgba(220, 38, 38, 0.12) !important;
+}
+.sql-exec-demo.exec-step-having .exec-step-label-having {
+    display: block !important;
+    animation: fadeSlideIn 0.4s ease;
+}
+.sql-exec-demo.exec-step-having .exec-step-label-group {
+    display: none !important;
+}
+
+/* --- SELECT after GROUP (aggregate result) --- */
+.sql-exec-demo.exec-step-select-group .exec-step-label-select-group {
+    display: block !important;
+    animation: fadeSlideIn 0.4s ease;
+}
+.sql-exec-demo.exec-step-select-group .exec-step-label-group,
+.sql-exec-demo.exec-step-select-group .exec-step-label-having {
+    display: none !important;
+}
+
+/* --- ORDER BY --- */
+.sql-exec-demo.exec-step-order [data-exec-col="order-by"] {
+    background-color: #FEF08A !important;
+    box-shadow: inset 0 -3px 0 var(--color-keyword);
+}
+.sql-exec-demo.exec-step-order .exec-step-label-order {
+    display: block !important;
+    animation: fadeSlideIn 0.4s ease;
+}
+.sql-exec-demo.exec-step-order .exec-step-label-from,
+.sql-exec-demo.exec-step-order .exec-step-label-select-cols,
+.sql-exec-demo.exec-step-order .exec-step-label-select-all {
+    display: none !important;
+}
+
+/* --- Aggregate collapse --- */
+.sql-exec-demo.exec-step-aggregate .exec-step-label-aggregate {
+    display: block !important;
+    animation: fadeSlideIn 0.4s ease;
+}
+.sql-exec-demo.exec-step-aggregate .exec-step-label-from {
+    display: none !important;
+}
+
+/* --- Generic result summary trigger --- */
+.sql-exec-demo.exec-step-result .exec-result-summary {
+    display: block !important;
+    animation: fadeSlideIn 0.4s ease;
+}
+
+/* --- JOIN: two-table highlight --- */
+.sql-exec-demo.exec-step-join .exec-demo-table-b {
+    box-shadow: 0 0 0 4px var(--color-primary), 0 4px 20px rgba(59, 130, 246, 0.25);
+    border-color: var(--color-primary);
+}
+.sql-exec-demo.exec-step-join [data-exec-join-col] {
+    background-color: #FEF08A !important;
+    box-shadow: inset 0 -3px 0 var(--color-keyword);
+}
+.sql-exec-demo.exec-step-join .exec-step-label-join {
+    display: block !important;
+    animation: fadeSlideIn 0.4s ease;
+}
+.sql-exec-demo.exec-step-join .exec-step-label-from {
+    display: none !important;
+}
+
+/* --- JOIN2: second join in multi-join --- */
+.sql-exec-demo.exec-step-join2 .exec-demo-table-c {
+    box-shadow: 0 0 0 4px var(--color-function), 0 4px 20px rgba(168, 85, 247, 0.25);
+    border-color: var(--color-function);
+}
+.sql-exec-demo.exec-step-join2 [data-exec-join2-col] {
+    background-color: #F3E8FF !important;
+    box-shadow: inset 0 -3px 0 var(--color-function);
+}
+.sql-exec-demo.exec-step-join2 .exec-step-label-join2 {
+    display: block !important;
+    animation: fadeSlideIn 0.4s ease;
+}
+.sql-exec-demo.exec-step-join2 .exec-step-label-join {
+    display: none !important;
+}
+
+/* --- JOIN3: third join in multi-join --- */
+.sql-exec-demo.exec-step-join3 .exec-demo-table-d {
+    box-shadow: 0 0 0 4px var(--color-warning), 0 4px 20px rgba(217, 119, 6, 0.25);
+    border-color: var(--color-warning);
+}
+.sql-exec-demo.exec-step-join3 [data-exec-join3-col] {
+    background-color: #FEF3C7 !important;
+    box-shadow: inset 0 -3px 0 var(--color-warning);
+}
+.sql-exec-demo.exec-step-join3 .exec-step-label-join3 {
+    display: block !important;
+    animation: fadeSlideIn 0.4s ease;
+}
+.sql-exec-demo.exec-step-join3 .exec-step-label-join2 {
+    display: none !important;
 }
