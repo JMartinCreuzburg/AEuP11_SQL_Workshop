@@ -1,0 +1,112 @@
+<div class="section-header">
+    <div class="section-icon">🔮</div>
+    <h2>Aufgabe 14: Deine Vorhersagen</h2>
+    <div class="task-badge" style="margin-left:auto">Phase 2 — Vorhersage</div>
+</div>
+
+<div style="max-width: 1200px; margin: 0 auto;">
+    <div class="story-box fragment fade-up" data-fragment-index="0">
+        <strong>Bevor du loslegst:</strong> Ueberlege dir fuer jede Teilaufgabe, welche SQL-Konzepte du brauchst
+        und wie das Ergebnis aussehen wird.
+    </div>
+
+    <!-- Prediction A -->
+    <div class="prediction-container fragment fade-up" data-fragment-index="1" data-prediction="13a-umsatz-pro-kunde"
+         style="margin-bottom: 20px;">
+        <h3>🔮 Teilaufgabe A: Umsatz pro Kunde</h3>
+
+        <form class="prediction-form">
+            <div class="prediction-field">
+                <label>Welche SQL-Konzepte brauchst du? (z.B. JOIN, GROUP BY, SUM, ...)</label>
+                <input type="text" name="pred-columns"
+                       placeholder="z.B. JOIN, GROUP BY, SUM, ORDER BY">
+            </div>
+
+            <div class="prediction-field">
+                <label>Wie viele Ergebniszeilen erwartest du?</label>
+                <input type="number" name="pred-rows"
+                       placeholder="z.B. 6" min="0" max="1000">
+            </div>
+
+            <div class="prediction-field">
+                <label>Beschreibe deinen Loesungsansatz:</label>
+                <textarea name="pred-description"
+                          placeholder="z.B. Ich verknuepfe kunden mit bestellungen ueber kunden_id, gruppiere nach Firmenname und summiere den Gesamtbetrag..."></textarea>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-predict" style="background:linear-gradient(135deg, var(--color-warning), #B45309);">
+                Vorhersage speichern
+            </button>
+        </form>
+
+        <div class="prediction-saved"></div>
+    </div>
+
+    <!-- Prediction B -->
+    <div class="prediction-container fragment fade-up" data-fragment-index="2" data-prediction="13b-meistverkauft"
+         style="margin-bottom: 20px;">
+        <h3>🔮 Teilaufgabe B: Meistverkaufter Artikel</h3>
+
+        <form class="prediction-form">
+            <div class="prediction-field">
+                <label>Welche SQL-Konzepte brauchst du?</label>
+                <input type="text" name="pred-columns"
+                       placeholder="z.B. JOIN, GROUP BY, SUM, ORDER BY">
+            </div>
+
+            <div class="prediction-field">
+                <label>Wie viele Ergebniszeilen erwartest du?</label>
+                <input type="number" name="pred-rows"
+                       placeholder="z.B. 8" min="0" max="1000">
+            </div>
+
+            <div class="prediction-field">
+                <label>Beschreibe deinen Loesungsansatz:</label>
+                <textarea name="pred-description"
+                          placeholder="z.B. Ich verknuepfe artikel mit bestellpositionen und summiere die Menge pro Artikel..."></textarea>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-predict" style="background:linear-gradient(135deg, var(--color-warning), #B45309);">
+                Vorhersage speichern
+            </button>
+        </form>
+
+        <div class="prediction-saved"></div>
+    </div>
+
+    <!-- Prediction C -->
+    <div class="prediction-container fragment fade-up" data-fragment-index="3" data-prediction="13c-offene-bestellungen">
+        <h3>🔮 Teilaufgabe C: Offene Bestellungen</h3>
+
+        <form class="prediction-form">
+            <div class="prediction-field">
+                <label>Welche SQL-Konzepte brauchst du?</label>
+                <input type="text" name="pred-columns"
+                       placeholder="z.B. JOIN, WHERE">
+            </div>
+
+            <div class="prediction-field">
+                <label>Wie viele Ergebniszeilen erwartest du?</label>
+                <input type="number" name="pred-rows"
+                       placeholder="z.B. 3" min="0" max="1000">
+            </div>
+
+            <div class="prediction-field">
+                <label>Beschreibe deinen Loesungsansatz:</label>
+                <textarea name="pred-description"
+                          placeholder="z.B. Ich verknuepfe kunden mit bestellungen und filtere nach status = 'offen'..."></textarea>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-predict" style="background:linear-gradient(135deg, var(--color-warning), #B45309);">
+                Vorhersage speichern
+            </button>
+        </form>
+
+        <div class="prediction-saved"></div>
+    </div>
+</div>
+
+<div class="nav-hint fragment fade-up" data-fragment-index="4">
+    <span>Jetzt selbst ausprobieren!</span>
+    <span class="nav-hint-arrow">↓</span>
+</div>

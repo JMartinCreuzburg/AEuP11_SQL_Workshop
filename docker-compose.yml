@@ -1,0 +1,49 @@
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: handel
+      MARIADB_USER: student
+      MARIADB_PASSWORD: student
+    volumes:
+      - ./db/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./db/02-seed-data.sql:/docker-entrypoint-initdb.d/02-seed-data.sql
+      - ./db/03-solutions.sql:/docker-entrypoint-initdb.d/03-solutions.sql
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app-net
+
+  backend:
+    build: ./backend
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: student
+      DB_PASSWORD: student
+      DB_NAME: handel
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - app-net
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8088:80"
+    depends_on:
+      - backend
+    networks:
+      - app-net
+
+volumes:
+  db-data:
+
+networks:
+  app-net:

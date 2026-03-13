@@ -1,0 +1,244 @@
+<div class="section-header">
+    <div class="section-icon">⌨️</div>
+    <h2>Aufgabe 14: Abschlussprojekt — Jetzt bist du dran!</h2>
+    <div class="task-badge" style="margin-left:auto">Phase 4 — Ausprobieren</div>
+</div>
+
+<div class="story-box" style="margin-bottom: 20px;">
+    <strong>Deine Aufgabe:</strong> Loesche alle drei Teilaufgaben fuer den <span class="story-task">Monatsbericht</span>.
+    Nutze alles, was du gelernt hast — es gibt diesmal keine Syntaxhilfe!
+    <span style="color:var(--color-text-light);">(Tipp: Strg+Enter zum Ausfuehren)</span>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: start;">
+
+    <!-- Left Column: 3 Console Containers -->
+    <div style="display:flex; flex-direction:column; gap:24px;">
+
+        <!-- Console A: Umsatz pro Kunde -->
+        <div class="console-container" data-sql-console data-task-id="13a-umsatz-pro-kunde">
+            <div class="console-header">
+                <span class="console-header-icon">⌨️</span>
+                <span>Teilaufgabe A: Umsatz pro Kunde</span>
+            </div>
+
+            <div class="console-editor-wrap">
+                <textarea>-- Teilaufgabe A: Umsatz pro Kunde
+-- Welcher Kunde hat insgesamt wie viel bestellt?
+-- Gesucht: Firmenname und Gesamtumsatz
+SELECT </textarea>
+            </div>
+
+            <div class="console-actions">
+                <button class="btn btn-primary btn-execute">
+                    ▶ SQL ausfuehren
+                </button>
+                <button class="btn btn-secondary btn-solution" style="display:none">
+                    Musterloesung vergleichen
+                </button>
+            </div>
+
+            <div class="console-result">
+                <div style="color: var(--color-text-light); font-size:28px;">
+                    Schreibe dein SQL-Statement oben und klicke auf "SQL ausfuehren".
+                </div>
+            </div>
+
+            <div class="console-prediction"></div>
+            <div class="console-comparison" style="display:none"></div>
+        </div>
+
+        <!-- Console B: Meistverkaufter Artikel -->
+        <div class="console-container" data-sql-console data-task-id="13b-meistverkauft">
+            <div class="console-header">
+                <span class="console-header-icon">⌨️</span>
+                <span>Teilaufgabe B: Meistverkaufter Artikel</span>
+            </div>
+
+            <div class="console-editor-wrap">
+                <textarea>-- Teilaufgabe B: Meistverkaufter Artikel
+-- Welcher Artikel wurde am haeufigsten bestellt?
+-- Gesucht: Bezeichnung und Gesamtmenge
+SELECT </textarea>
+            </div>
+
+            <div class="console-actions">
+                <button class="btn btn-primary btn-execute">
+                    ▶ SQL ausfuehren
+                </button>
+                <button class="btn btn-secondary btn-solution" style="display:none">
+                    Musterloesung vergleichen
+                </button>
+            </div>
+
+            <div class="console-result">
+                <div style="color: var(--color-text-light); font-size:28px;">
+                    Schreibe dein SQL-Statement oben und klicke auf "SQL ausfuehren".
+                </div>
+            </div>
+
+            <div class="console-prediction"></div>
+            <div class="console-comparison" style="display:none"></div>
+        </div>
+
+        <!-- Console C: Offene Bestellungen -->
+        <div class="console-container" data-sql-console data-task-id="13c-offene-bestellungen">
+            <div class="console-header">
+                <span class="console-header-icon">⌨️</span>
+                <span>Teilaufgabe C: Offene Bestellungen</span>
+            </div>
+
+            <div class="console-editor-wrap">
+                <textarea>-- Teilaufgabe C: Offene Bestellungen
+-- Welche Bestellungen sind noch offen?
+-- Gesucht: Kundenname, Bestelldatum, Betrag
+SELECT </textarea>
+            </div>
+
+            <div class="console-actions">
+                <button class="btn btn-primary btn-execute">
+                    ▶ SQL ausfuehren
+                </button>
+                <button class="btn btn-secondary btn-solution" style="display:none">
+                    Musterloesung vergleichen
+                </button>
+            </div>
+
+            <div class="console-result">
+                <div style="color: var(--color-text-light); font-size:28px;">
+                    Schreibe dein SQL-Statement oben und klicke auf "SQL ausfuehren".
+                </div>
+            </div>
+
+            <div class="console-prediction"></div>
+            <div class="console-comparison" style="display:none"></div>
+        </div>
+
+    </div>
+
+    <!-- Datenmodell-Referenz -->
+    <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="data-model" style="font-size:22px;">
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">artikel</div>
+            <div class="data-model-columns" style="padding:4px 0;">
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-pk" style="font-size:20px;">PK</span>
+                    <span class="data-model-colname">artikel_id</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">bezeichnung</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">kategorie</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">einkaufspreis</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">verkaufspreis</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">lagerbestand</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-fk" style="font-size:20px;">FK</span>
+                    <span class="data-model-colname">lieferant_id</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">erstellt_am</span>
+                </div>
+            </div>
+        </div>
+        <div class="data-model" style="font-size:22px;">
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">kunden</div>
+            <div class="data-model-columns" style="padding:4px 0;">
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-pk" style="font-size:20px;">PK</span>
+                    <span class="data-model-colname">kunden_id</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">firmenname</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">vorname</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">nachname</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">ort</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">email</span>
+                </div>
+            </div>
+        </div>
+        <div class="data-model" style="font-size:22px;">
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">lieferanten</div>
+            <div class="data-model-columns" style="padding:4px 0;">
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-pk" style="font-size:20px;">PK</span>
+                    <span class="data-model-colname">lieferant_id</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">firmenname</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">kontaktperson</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">email</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">land</span>
+                </div>
+            </div>
+        </div>
+        <div class="data-model" style="font-size:22px;">
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">bestellungen</div>
+            <div class="data-model-columns" style="padding:4px 0;">
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-pk" style="font-size:20px;">PK</span>
+                    <span class="data-model-colname">bestell_id</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-fk" style="font-size:20px;">FK</span>
+                    <span class="data-model-colname">kunden_id</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">bestelldatum</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">status</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">gesamtbetrag</span>
+                </div>
+            </div>
+        </div>
+        <div class="data-model" style="font-size:22px;">
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">bestellpositionen</div>
+            <div class="data-model-columns" style="padding:4px 0;">
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-pk" style="font-size:20px;">PK</span>
+                    <span class="data-model-colname">position_id</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-fk" style="font-size:20px;">FK</span>
+                    <span class="data-model-colname">bestell_id</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-fk" style="font-size:20px;">FK</span>
+                    <span class="data-model-colname">artikel_id</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">menge</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">einzelpreis</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

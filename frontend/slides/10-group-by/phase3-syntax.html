@@ -1,0 +1,77 @@
+<div class="section-header">
+    <div class="section-icon">📖</div>
+    <h2>SQL-Syntax: GROUP BY</h2>
+    <div class="task-badge" style="margin-left:auto">Phase 3 — Syntax</div>
+</div>
+
+<div style="max-width: 1400px; margin: 0 auto;">
+
+    <!-- Animated SQL Build-up -->
+    <div class="card" style="text-align:center; padding: 48px; margin-bottom: 32px;">
+        <div style="font-size: 56px; font-family: var(--font-code); line-height: 1.8; letter-spacing: 0.02em;">
+            <span class="fragment fly-in-left sql-keyword" data-fragment-index="0" style="font-size:56px;">SELECT</span>
+            <span class="fragment fade-in sql-column" data-fragment-index="1" style="font-size:56px;"> kategorie</span><span class="fragment fade-in sql-comma" data-fragment-index="2" style="font-size:56px;">,</span>
+            <span class="fragment fly-in-right sql-function" data-fragment-index="2" style="font-size:56px;"> COUNT(*)</span>
+            <span class="fragment fade-in sql-keyword" data-fragment-index="3" style="font-size:56px;"> AS</span>
+            <span class="fragment fly-in-right sql-column" data-fragment-index="3" style="font-size:56px;"> anzahl</span>
+            <br>
+            <span class="fragment fly-in-left sql-keyword" data-fragment-index="4" style="font-size:56px;">FROM</span>
+            <span class="fragment fly-in-right sql-table" data-fragment-index="5" style="font-size:56px;"> artikel</span>
+            <br>
+            <span class="fragment fly-in-left sql-keyword" data-fragment-index="6" style="font-size:56px;">GROUP BY</span>
+            <span class="fragment fade-in sql-column" data-fragment-index="7" style="font-size:56px;"> kategorie</span><span class="fragment fade-in sql-semicolon" data-fragment-index="8" style="font-size:56px;">;</span>
+        </div>
+    </div>
+
+    <!-- Keyword Explanations -->
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+        <div class="card fragment fade-up" data-fragment-index="6"
+             style="border-top: 4px solid var(--color-keyword);">
+            <div style="font-family:var(--font-code); font-weight:700; color:var(--color-keyword); font-size:36px; margin-bottom:12px;">
+                GROUP BY
+            </div>
+            <div style="font-size:28px;">
+                <strong>Gruppiert Zeilen</strong> — fasst alle Zeilen mit dem gleichen Wert in einer Spalte zusammen.
+            </div>
+        </div>
+
+        <div class="card fragment fade-up" data-fragment-index="2"
+             style="border-top: 4px solid var(--color-function);">
+            <div style="font-family:var(--font-code); font-weight:700; color:var(--color-function); font-size:36px; margin-bottom:12px;">
+                COUNT(*) AS anzahl
+            </div>
+            <div style="font-size:28px;">
+                <strong>Zaehlt pro Gruppe</strong> — gibt die Anzahl der Zeilen in jeder Gruppe zurueck.
+            </div>
+        </div>
+
+        <div class="card fragment fade-up" data-fragment-index="8"
+             style="border-top: 4px solid var(--color-warning);">
+            <div style="font-family:var(--font-code); font-weight:700; color:var(--color-warning); font-size:36px; margin-bottom:12px;">
+                Wichtige Regel
+            </div>
+            <div style="font-size:28px;">
+                Jede Spalte im <code>SELECT</code>, die <strong>keine Aggregatfunktion</strong> ist,
+                muss auch in <code>GROUP BY</code> stehen.
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="card fragment fade-up" data-fragment-index="9"
+         style="margin-top: 24px; background: linear-gradient(135deg, #EFF6FF, #F0F9FF); border: 2px solid var(--color-primary);">
+        <div style="display:flex; align-items:center; gap:16px;">
+            <span style="font-size:36px;">💡</span>
+            <div style="font-size:28px;">
+                <strong>Zusammengefasst:</strong>
+                <code style="font-size:30px;">GROUP BY</code> erzeugt <strong>eine Zeile pro Gruppe</strong>.
+                Kombiniere es mit <code style="font-size:30px;">COUNT</code>, <code style="font-size:30px;">SUM</code>, <code style="font-size:30px;">AVG</code> fuer Auswertungen.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nav-hint fragment fade-up" data-fragment-index="10">
+    <span>Jetzt selbst ausprobieren!</span>
+    <span class="nav-hint-arrow">↓</span>
+</div>

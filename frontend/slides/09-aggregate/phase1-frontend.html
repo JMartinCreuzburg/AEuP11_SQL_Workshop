@@ -1,0 +1,104 @@
+<div class="section-header">
+    <div class="section-icon">🎯</div>
+    <h2>Aufgabe 8: Kennzahlen berechnen</h2>
+    <div class="task-badge" style="margin-left:auto">Phase 1 — Anforderung</div>
+</div>
+
+<div class="story-box fragment fade-up" data-fragment-index="0">
+    <span class="story-character">Herr Weber:</span>
+    <em>"Wie viele Artikel fuehren wir insgesamt? Und was ist der <span class="story-task">Durchschnitts-Verkaufspreis</span>?
+    Das brauche ich fuer die Praesentation."</em>
+</div>
+
+<div class="split-layout wide-left fragment fade-up" data-fragment-index="1" style="margin-top: 24px;">
+    <!-- Mock ERP Frontend -->
+    <div class="mock-erp">
+        <div class="mock-erp-titlebar">
+            <span class="mock-erp-dot red"></span>
+            <span class="mock-erp-dot yellow"></span>
+            <span class="mock-erp-dot green"></span>
+            <span class="mock-erp-title">TechHandel ERP — Dashboard</span>
+        </div>
+        <div class="mock-erp-content">
+            <div class="mock-erp-nav">
+                <span class="mock-erp-nav-item active">Kennzahlen</span>
+                <span class="mock-erp-nav-item">Berichte</span>
+                <span class="mock-erp-nav-item">Export</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:16px;">
+                <div style="background:rgba(59,130,246,0.08); border:2px solid rgba(59,130,246,0.3); border-radius:12px; padding:24px; text-align:center;">
+                    <div style="font-size:20px; color:var(--color-text-light); margin-bottom:8px;">Anzahl Artikel</div>
+                    <div style="font-size:48px; font-weight:700; color:var(--color-primary);">?</div>
+                </div>
+                <div style="background:rgba(34,197,94,0.08); border:2px solid rgba(34,197,94,0.3); border-radius:12px; padding:24px; text-align:center;">
+                    <div style="font-size:20px; color:var(--color-text-light); margin-bottom:8px;">Durchschnittspreis</div>
+                    <div style="font-size:48px; font-weight:700; color:#22C55E;">?</div>
+                </div>
+            </div>
+            <div style="padding:8px 16px; font-size:18px; color:var(--color-text-light); text-align:center; font-style:italic;">
+                Wir brauchen berechnete Kennzahlen — keine einzelnen Zeilen!
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Model -->
+    <div>
+        <div style="font-weight:700; font-size:28px; margin-bottom:12px; color:var(--color-primary);">
+            Welche Daten werden benoetigt?
+        </div>
+        <div class="data-model" style="margin-bottom:16px;">
+            <div class="data-model-header">artikel</div>
+            <div class="data-model-columns">
+                <div class="data-model-column hl-target" data-hl-group="artikel.artikel_id">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">artikel_id</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.bezeichnung">
+                    <span class="data-model-colname">bezeichnung</span>
+                    <span class="data-model-coltype">VARCHAR(100)</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.kategorie">
+                    <span class="data-model-colname">kategorie</span>
+                    <span class="data-model-coltype">VARCHAR(50)</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.einkaufspreis">
+                    <span class="data-model-colname">einkaufspreis</span>
+                    <span class="data-model-coltype">DECIMAL(10,2)</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.verkaufspreis" style="border-left:3px solid var(--color-primary);">
+                    <span class="data-model-colname">verkaufspreis</span>
+                    <span class="data-model-coltype">DECIMAL(10,2)</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.lagerbestand">
+                    <span class="data-model-colname">lagerbestand</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.lieferant_id">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">lieferant_id</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.erstellt_am">
+                    <span class="data-model-colname">erstellt_am</span>
+                    <span class="data-model-coltype">DATE</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fragment fade-up" data-fragment-index="2" style="background:#EFF6FF; border-color:var(--color-primary);">
+            <div style="font-weight:700; color:var(--color-primary); font-size:28px; margin-bottom:8px;">
+                💡 Erkenntnis
+            </div>
+            <div style="font-size:28px;">
+                Wir brauchen <strong>keine einzelnen Zeilen</strong> — sondern <strong>berechnete Kennzahlen</strong>:
+                Anzahl und Durchschnittspreis.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nav-hint fragment fade-up" data-fragment-index="3">
+    <span>Mache eine Vorhersage</span>
+    <span class="nav-hint-arrow">↓</span>
+</div>

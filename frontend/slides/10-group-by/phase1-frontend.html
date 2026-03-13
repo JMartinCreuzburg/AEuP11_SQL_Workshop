@@ -1,0 +1,113 @@
+<div class="section-header">
+    <div class="section-icon">🎯</div>
+    <h2>Aufgabe 9: Artikel pro Kategorie</h2>
+    <div class="task-badge" style="margin-left:auto">Phase 1 — Anforderung</div>
+</div>
+
+<div class="story-box fragment fade-up" data-fragment-index="0">
+    <span class="story-character">Herr Weber:</span>
+    <em>"Wie viele Artikel haben wir <span class="story-task">pro Kategorie</span>?
+    Das brauchen wir fuer den Quartalsbericht."</em>
+</div>
+
+<div class="split-layout wide-left fragment fade-up" data-fragment-index="1" style="margin-top: 24px;">
+    <!-- Mock ERP Frontend -->
+    <div class="mock-erp">
+        <div class="mock-erp-titlebar">
+            <span class="mock-erp-dot red"></span>
+            <span class="mock-erp-dot yellow"></span>
+            <span class="mock-erp-dot green"></span>
+            <span class="mock-erp-title">TechHandel ERP — Quartalsbericht</span>
+        </div>
+        <div class="mock-erp-content">
+            <div class="mock-erp-nav">
+                <span class="mock-erp-nav-item active">Kategorien</span>
+                <span class="mock-erp-nav-item">Umsatz</span>
+                <span class="mock-erp-nav-item">Export</span>
+            </div>
+            <div style="padding:20px;">
+                <div style="font-size:20px; font-weight:600; margin-bottom:16px; color:var(--color-text-light);">Artikel pro Kategorie</div>
+                <div style="display:flex; gap:16px; align-items:flex-end; height:180px;">
+                    <div style="flex:1; text-align:center;">
+                        <div style="background:rgba(59,130,246,0.15); border:2px solid rgba(59,130,246,0.4); border-radius:8px 8px 0 0; height:120px; display:flex; align-items:center; justify-content:center;">
+                            <span style="font-size:36px; font-weight:700; color:var(--color-primary);">?</span>
+                        </div>
+                        <div style="font-size:18px; margin-top:8px; font-weight:600;">Elektronik</div>
+                    </div>
+                    <div style="flex:1; text-align:center;">
+                        <div style="background:rgba(34,197,94,0.15); border:2px solid rgba(34,197,94,0.4); border-radius:8px 8px 0 0; height:80px; display:flex; align-items:center; justify-content:center;">
+                            <span style="font-size:36px; font-weight:700; color:#22C55E;">?</span>
+                        </div>
+                        <div style="font-size:18px; margin-top:8px; font-weight:600;">Moebel</div>
+                    </div>
+                    <div style="flex:1; text-align:center;">
+                        <div style="background:rgba(249,115,22,0.15); border:2px solid rgba(249,115,22,0.4); border-radius:8px 8px 0 0; height:80px; display:flex; align-items:center; justify-content:center;">
+                            <span style="font-size:36px; font-weight:700; color:#F97316;">?</span>
+                        </div>
+                        <div style="font-size:18px; margin-top:8px; font-weight:600;">Buero</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Model -->
+    <div>
+        <div style="font-weight:700; font-size:28px; margin-bottom:12px; color:var(--color-primary);">
+            Welche Daten werden benoetigt?
+        </div>
+        <div class="data-model" style="margin-bottom:16px;">
+            <div class="data-model-header">artikel</div>
+            <div class="data-model-columns">
+                <div class="data-model-column hl-target" data-hl-group="artikel.artikel_id">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">artikel_id</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.bezeichnung">
+                    <span class="data-model-colname">bezeichnung</span>
+                    <span class="data-model-coltype">VARCHAR(100)</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.kategorie" style="border-left:3px solid var(--color-primary);">
+                    <span class="data-model-colname">kategorie</span>
+                    <span class="data-model-coltype">VARCHAR(50)</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.einkaufspreis">
+                    <span class="data-model-colname">einkaufspreis</span>
+                    <span class="data-model-coltype">DECIMAL(10,2)</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.verkaufspreis">
+                    <span class="data-model-colname">verkaufspreis</span>
+                    <span class="data-model-coltype">DECIMAL(10,2)</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.lagerbestand">
+                    <span class="data-model-colname">lagerbestand</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.lieferant_id">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">lieferant_id</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.erstellt_am">
+                    <span class="data-model-colname">erstellt_am</span>
+                    <span class="data-model-coltype">DATE</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fragment fade-up" data-fragment-index="2" style="background:#EFF6FF; border-color:var(--color-primary);">
+            <div style="font-weight:700; color:var(--color-primary); font-size:28px; margin-bottom:8px;">
+                💡 Erkenntnis
+            </div>
+            <div style="font-size:28px;">
+                Wir brauchen eine <strong>Zusammenfassung pro Gruppe</strong> — nicht pro einzelnem Artikel.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nav-hint fragment fade-up" data-fragment-index="3">
+    <span>Mache eine Vorhersage</span>
+    <span class="nav-hint-arrow">↓</span>
+</div>

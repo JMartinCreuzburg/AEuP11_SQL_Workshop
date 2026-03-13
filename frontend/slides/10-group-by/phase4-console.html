@@ -1,0 +1,80 @@
+<div class="section-header">
+    <div class="section-icon">⌨️</div>
+    <h2>Aufgabe 9: Jetzt bist du dran!</h2>
+    <div class="task-badge" style="margin-left:auto">Phase 4 — Ausprobieren</div>
+</div>
+
+<div class="story-box" style="margin-bottom: 20px;">
+    <strong>Deine Aufgabe:</strong> Schreibe eine SQL-Abfrage, die <span class="story-task">die Anzahl der Artikel pro Kategorie</span>
+    ausgibt. Nutze dazu die Syntax, die du gerade gelernt hast.
+    <span style="color:var(--color-text-light);">(Tipp: Strg+Enter zum Ausfuehren)</span>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: start;">
+
+    <div class="console-container" data-sql-console data-task-id="10-group-by">
+        <div class="console-header">
+            <span class="console-header-icon">⌨️</span>
+            <span>SQL-Konsole — Datenbank: handel</span>
+        </div>
+
+        <div class="console-editor-wrap">
+            <textarea>-- Schreibe hier deine SQL-Abfrage
+SELECT </textarea>
+        </div>
+
+        <div class="console-actions">
+            <button class="btn btn-primary btn-execute">
+                ▶ SQL ausfuehren
+            </button>
+            <button class="btn btn-secondary btn-solution" style="display:none">
+                Musterloesung vergleichen
+            </button>
+        </div>
+
+        <div class="console-result">
+            <div style="color: var(--color-text-light); font-size:28px;">
+                Schreibe dein SQL-Statement oben und klicke auf "SQL ausfuehren".
+            </div>
+        </div>
+
+        <div class="console-prediction"></div>
+        <div class="console-comparison" style="display:none"></div>
+    </div>
+
+    <!-- Datenmodell-Referenz -->
+    <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="data-model" style="font-size:22px;">
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">artikel</div>
+            <div class="data-model-columns" style="padding:4px 0;">
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-pk" style="font-size:20px;">PK</span>
+                    <span class="data-model-colname">artikel_id</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">bezeichnung</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">kategorie</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">einkaufspreis</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">verkaufspreis</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">lagerbestand</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-fk" style="font-size:20px;">FK</span>
+                    <span class="data-model-colname">lieferant_id</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">erstellt_am</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

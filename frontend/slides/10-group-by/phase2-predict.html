@@ -1,0 +1,47 @@
+<div class="section-header">
+    <div class="section-icon">🔮</div>
+    <h2>Aufgabe 9: Deine Vorhersage</h2>
+    <div class="task-badge" style="margin-left:auto">Phase 2 — Vorhersage</div>
+</div>
+
+<div style="max-width: 1200px; margin: 0 auto;">
+    <div class="story-box fragment fade-up" data-fragment-index="0">
+        <strong>Bevor du die SQL-Abfrage lernst:</strong> Ueberlege dir, wie das Ergebnis aussehen wird.
+        Was liefert die Datenbank zurueck, wenn du <em>die Anzahl der Artikel pro Kategorie</em> abfragst?
+    </div>
+
+    <div class="prediction-container fragment fade-up" data-fragment-index="1" data-prediction="10-group-by">
+        <h3>🔮 Was erwartest du?</h3>
+
+        <form class="prediction-form">
+            <div class="prediction-field">
+                <label>Welche Spalten wird das Ergebnis haben?</label>
+                <input type="text" name="pred-columns"
+                       placeholder="z.B. kategorie, anzahl">
+            </div>
+
+            <div class="prediction-field">
+                <label>Wie viele Zeilen wird das Ergebnis haben?</label>
+                <input type="number" name="pred-rows"
+                       placeholder="z.B. 3" min="0" max="1000">
+            </div>
+
+            <div class="prediction-field">
+                <label>Beschreibe in eigenen Worten, was die Abfrage tun wird:</label>
+                <textarea name="pred-description"
+                          placeholder="z.B. Die Abfrage gruppiert alle Artikel nach Kategorie und zaehlt, wie viele Artikel in jeder Kategorie sind..."></textarea>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-predict" style="background:linear-gradient(135deg, var(--color-warning), #B45309);">
+                Vorhersage speichern
+            </button>
+        </form>
+
+        <div class="prediction-saved"></div>
+    </div>
+</div>
+
+<div class="nav-hint fragment fade-up" data-fragment-index="2">
+    <span>Weiter zur SQL-Syntax</span>
+    <span class="nav-hint-arrow">↓</span>
+</div>

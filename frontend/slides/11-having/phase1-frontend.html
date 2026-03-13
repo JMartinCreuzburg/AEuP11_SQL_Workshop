@@ -1,0 +1,82 @@
+<div class="section-header">
+    <div class="section-icon">🎯</div>
+    <h2>Aufgabe 10: Kategorien mit vielen Artikeln</h2>
+    <div class="task-badge" style="margin-left:auto">Phase 1 — Anforderung</div>
+</div>
+
+<div class="story-box fragment fade-up" data-fragment-index="0">
+    <span class="story-character">Herr Weber:</span>
+    <em>"Zeige mir nur die Kategorien, die <span class="story-task">mehr als 2 Artikel</span> haben.
+    Die kleinen Kategorien sind fuer den Bericht nicht relevant."</em>
+</div>
+
+<div class="split-layout wide-left fragment fade-up" data-fragment-index="1" style="margin-top: 24px;">
+    <!-- Mock ERP Frontend -->
+    <div class="mock-erp">
+        <div class="mock-erp-titlebar">
+            <span class="mock-erp-dot red"></span>
+            <span class="mock-erp-dot yellow"></span>
+            <span class="mock-erp-dot green"></span>
+            <span class="mock-erp-title">TechHandel ERP — Kategorie-Filter</span>
+        </div>
+        <div class="mock-erp-content">
+            <div class="mock-erp-nav">
+                <span class="mock-erp-nav-item active">Kategorien</span>
+                <span class="mock-erp-nav-item">Umsatz</span>
+                <span class="mock-erp-nav-item">Export</span>
+            </div>
+            <div style="padding:20px;">
+                <div style="font-size:20px; font-weight:600; margin-bottom:16px; color:var(--color-text-light);">Kategorien mit mehr als 2 Artikeln</div>
+                <div style="display:flex; gap:16px; align-items:flex-end; height:180px;">
+                    <div style="flex:1; text-align:center;">
+                        <div style="background:rgba(59,130,246,0.15); border:2px solid rgba(59,130,246,0.4); border-radius:8px 8px 0 0; height:140px; display:flex; align-items:center; justify-content:center;">
+                            <span style="font-size:36px; font-weight:700; color:var(--color-primary);">4</span>
+                        </div>
+                        <div style="font-size:18px; margin-top:8px; font-weight:600;">Elektronik</div>
+                    </div>
+                    <div style="flex:1; text-align:center;">
+                        <div style="background:rgba(220,38,38,0.08); border:2px dashed rgba(220,38,38,0.3); border-radius:8px 8px 0 0; height:80px; display:flex; align-items:center; justify-content:center;">
+                            <span style="font-size:28px; font-weight:700; color:#DC2626; text-decoration:line-through;">2</span>
+                        </div>
+                        <div style="font-size:18px; margin-top:8px; font-weight:600; color:#DC2626; text-decoration:line-through;">Moebel</div>
+                    </div>
+                    <div style="flex:1; text-align:center;">
+                        <div style="background:rgba(220,38,38,0.08); border:2px dashed rgba(220,38,38,0.3); border-radius:8px 8px 0 0; height:80px; display:flex; align-items:center; justify-content:center;">
+                            <span style="font-size:28px; font-weight:700; color:#DC2626; text-decoration:line-through;">2</span>
+                        </div>
+                        <div style="font-size:18px; margin-top:8px; font-weight:600; color:#DC2626; text-decoration:line-through;">Buero</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Model -->
+    <div>
+        <div style="font-weight:700; font-size:28px; margin-bottom:12px; color:var(--color-primary);">
+            Das Problem
+        </div>
+        <div class="card" style="margin-bottom:16px; font-size:28px;">
+            Mit <code>GROUP BY</code> koennen wir Gruppen bilden und zaehlen.<br>
+            Aber wie <strong>filtern</strong> wir danach?
+        </div>
+
+        <div class="card" style="margin-bottom:16px; font-size:28px; border-left:3px solid var(--color-error);">
+            <code>WHERE</code> funktioniert hier <strong>nicht</strong> — denn die Gruppen existieren erst <em>nach</em> dem Gruppieren.
+        </div>
+
+        <div class="card fragment fade-up" data-fragment-index="2" style="background:#EFF6FF; border-color:var(--color-primary);">
+            <div style="font-weight:700; color:var(--color-primary); font-size:28px; margin-bottom:8px;">
+                💡 Erkenntnis
+            </div>
+            <div style="font-size:28px;">
+                Wir brauchen ein <strong>neues Schluesselwort</strong>, das Gruppen <em>nach</em> dem Gruppieren filtert.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nav-hint fragment fade-up" data-fragment-index="3">
+    <span>Mache eine Vorhersage</span>
+    <span class="nav-hint-arrow">↓</span>
+</div>

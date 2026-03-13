@@ -1,0 +1,354 @@
+/* ============================================================
+   SQL im Handel — Custom Light Theme for reveal.js
+   ============================================================ */
+
+:root {
+    --color-primary: #2563EB;
+    --color-primary-light: #3B82F6;
+    --color-primary-dark: #1D4ED8;
+    --color-success: #059669;
+    --color-success-light: #D1FAE5;
+    --color-error: #DC2626;
+    --color-error-light: #FEE2E2;
+    --color-warning: #D97706;
+    --color-warning-light: #FEF3C7;
+    --color-bg: #F8F9FA;
+    --color-surface: #FFFFFF;
+    --color-text: #1E293B;
+    --color-text-light: #64748B;
+    --color-border: #E2E8F0;
+    --color-keyword: #2563EB;
+    --color-table: #059669;
+    --color-star: #D97706;
+    --font-main: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-code: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+}
+
+/* Override reveal.js theme */
+.reveal {
+    font-family: var(--font-main);
+    font-size: 28px;
+    color: var(--color-text);
+}
+
+.reveal .slides {
+    text-align: left;
+}
+
+.reveal .slides section {
+    padding: 40px 60px;
+    box-sizing: border-box;
+}
+
+/* Background */
+.reveal {
+    background: var(--color-bg);
+}
+
+body {
+    background: var(--color-bg);
+}
+
+/* Headings */
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+    font-family: var(--font-main);
+    font-weight: 700;
+    color: var(--color-text);
+    text-transform: none;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 0.5em;
+}
+
+.reveal h1 {
+    font-size: 3.2em;
+    font-weight: 900;
+}
+
+.reveal h2 {
+    font-size: 1.8em;
+}
+
+.reveal h3 {
+    font-size: 1.3em;
+    color: var(--color-primary);
+}
+
+/* Paragraphs */
+.reveal p, .reveal li {
+    font-size: 28px;
+    line-height: 1.6;
+    color: var(--color-text);
+}
+
+/* Code */
+.reveal code {
+    font-family: var(--font-code);
+    font-size: 0.9em;
+    background: #EFF6FF;
+    color: var(--color-primary);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.reveal pre {
+    font-family: var(--font-code);
+    box-shadow: none;
+    width: 100%;
+}
+
+.reveal pre code {
+    font-size: 28px;
+    line-height: 1.5;
+    padding: 24px 32px;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    max-height: none;
+}
+
+/* Links */
+.reveal a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* ============================================================
+   Title Slide Styles
+   ============================================================ */
+
+.title-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+}
+
+.title-slide h1 {
+    font-size: 4em;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--color-primary), #7C3AED);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.2em;
+}
+
+.title-slide .subtitle {
+    font-size: 1.5em;
+    color: var(--color-text-light);
+    font-weight: 400;
+    margin-bottom: 1em;
+}
+
+.title-slide .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--color-primary), #7C3AED);
+    color: white;
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   Section Header (smaller title on content slides)
+   ============================================================ */
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--color-primary);
+}
+
+.section-header h2 {
+    font-size: 1.4em;
+    margin: 0;
+}
+
+.section-header .section-icon {
+    font-size: 1.6em;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EFF6FF;
+    border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+   Cards
+   ============================================================ */
+
+.card {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+    border: 1px solid var(--color-border);
+}
+
+.card-header {
+    font-weight: 700;
+    font-size: 1.1em;
+    margin-bottom: 16px;
+    color: var(--color-primary);
+}
+
+/* ============================================================
+   Two-column Layout
+   ============================================================ */
+
+.split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    height: 100%;
+}
+
+.split-layout.wide-left {
+    grid-template-columns: 1.3fr 0.7fr;
+}
+
+.split-layout.wide-right {
+    grid-template-columns: 0.7fr 1.3fr;
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+
+.reveal .fragment.fly-in-left {
+    transform: translateX(-80px);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal .fragment.fly-in-left.visible {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.reveal .fragment.fly-in-right {
+    transform: translateX(80px);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal .fragment.fly-in-right.visible {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.reveal .fragment.scale-up {
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal .fragment.scale-up.visible {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.reveal .fragment.highlight-pop {
+    transition: all 0.4s ease;
+}
+
+.reveal .fragment.highlight-pop.visible {
+    transform: scale(1.05);
+    filter: drop-shadow(0 4px 12px rgba(37, 99, 235, 0.3));
+}
+
+/* ============================================================
+   SQL Syntax Highlighting (for animated syntax blocks)
+   ============================================================ */
+
+.sql-keyword {
+    color: var(--color-keyword);
+    font-weight: 700;
+    font-family: var(--font-code);
+}
+
+.sql-table {
+    color: var(--color-table);
+    font-weight: 700;
+    font-family: var(--font-code);
+}
+
+.sql-star {
+    color: var(--color-star);
+    font-weight: 700;
+    font-size: 1.2em;
+    font-family: var(--font-code);
+}
+
+.sql-semicolon {
+    color: var(--color-text-light);
+    font-family: var(--font-code);
+}
+
+/* ============================================================
+   Responsive Font Safety
+   Exclude CodeMirror internals — they need precise sizing
+   ============================================================ */
+
+.reveal .slides section p,
+.reveal .slides section li,
+.reveal .slides section td,
+.reveal .slides section th,
+.reveal .slides section label,
+.reveal .slides section button {
+    font-size: max(28px, inherit);
+}
+
+/* Input/textarea base size — but NOT inside CodeMirror */
+.reveal .slides section input:not(.CodeMirror *),
+.reveal .slides section textarea:not(.CodeMirror *) {
+    font-size: max(28px, inherit);
+}
+
+/* ============================================================
+   CodeMirror inside reveal.js — fix cursor positioning
+   ============================================================ */
+
+.console-editor-wrap .CodeMirror {
+    font-family: var(--font-code) !important;
+    font-size: 28px !important;
+    line-height: 1.5 !important;
+}
+
+/* Let CodeMirror control its own internal element sizing */
+.console-editor-wrap .CodeMirror *,
+.console-editor-wrap .CodeMirror pre,
+.console-editor-wrap .CodeMirror span,
+.console-editor-wrap .CodeMirror-cursor {
+    font-size: inherit !important;
+    font-family: inherit !important;
+    line-height: inherit !important;
+}
+
+/* Force CodeMirror to recalculate character width correctly */
+.console-editor-wrap .CodeMirror-sizer {
+    min-height: 0 !important;
+}
+
+.console-editor-wrap .CodeMirror pre.CodeMirror-line,
+.console-editor-wrap .CodeMirror pre.CodeMirror-line-like {
+    font-family: var(--font-code) !important;
+    font-size: 28px !important;
+    line-height: 1.5 !important;
+    padding: 0 4px;
+}

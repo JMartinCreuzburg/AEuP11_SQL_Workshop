@@ -1,0 +1,13 @@
+{
+  "name": "sql-presentation-backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "mariadb": "^3.3.0",
+    "cors": "^2.8.5"
+  }
+}

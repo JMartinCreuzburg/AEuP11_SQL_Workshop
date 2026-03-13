@@ -1,0 +1,160 @@
+<div class="section-header">
+    <div class="section-icon">🎯</div>
+    <h2>Aufgabe 12: Artikel mit Lieferant</h2>
+    <div class="task-badge" style="margin-left:auto">Phase 1 — Anforderung</div>
+</div>
+
+<div class="story-box fragment fade-up" data-fragment-index="0">
+    <span class="story-character">Herr Weber:</span>
+    <em>"Zeige mir zu jedem Artikel den <span class="story-task">Namen des Lieferanten</span>
+    — ich muss wissen, woher unsere Ware kommt."</em>
+</div>
+
+<div class="split-layout wide-left fragment fade-up" data-fragment-index="1" style="margin-top: 24px;">
+    <!-- Mock ERP Frontend -->
+    <div class="mock-erp">
+        <div class="mock-erp-titlebar">
+            <span class="mock-erp-dot red"></span>
+            <span class="mock-erp-dot yellow"></span>
+            <span class="mock-erp-dot green"></span>
+            <span class="mock-erp-title">TechHandel ERP — Lieferantenzuordnung</span>
+        </div>
+        <div class="mock-erp-content">
+            <div class="mock-erp-nav">
+                <span class="mock-erp-nav-item active">Zuordnung</span>
+                <span class="mock-erp-nav-item">Lieferanten</span>
+                <span class="mock-erp-nav-item">Export</span>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th class="hl-source" data-hl-group="artikel.bezeichnung">Bezeichnung</th>
+                        <th class="hl-source" data-hl-group="lieferanten.firmenname">Lieferant</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Laptop ProBook 450</td>
+                        <td class="hl-source" data-hl-group="lieferanten.firmenname">TechDistri GmbH</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Monitor UltraWide 34"</td>
+                        <td class="hl-source" data-hl-group="lieferanten.firmenname">TechDistri GmbH</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Tastatur MechPro</td>
+                        <td class="hl-source" data-hl-group="lieferanten.firmenname">TechDistri GmbH</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Schreibtisch FlexDesk</td>
+                        <td class="hl-source" data-hl-group="lieferanten.firmenname">MoebelPro KG</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Buerostuhl ErgoSit</td>
+                        <td class="hl-source" data-hl-group="lieferanten.firmenname">MoebelPro KG</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Druckerpapier A4 500Bl</td>
+                        <td class="hl-source" data-hl-group="lieferanten.firmenname">BueroWelt AG</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Kugelschreiber 10er-Pack</td>
+                        <td class="hl-source" data-hl-group="lieferanten.firmenname">BueroWelt AG</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Webcam HD Pro</td>
+                        <td class="hl-source" data-hl-group="lieferanten.firmenname">TechDistri GmbH</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Data Model -->
+    <div>
+        <div style="font-weight:700; font-size:28px; margin-bottom:12px; color:var(--color-primary);">
+            Welche Daten werden benoetigt?
+        </div>
+        <div class="data-model" style="margin-bottom:16px;">
+            <div class="data-model-header">artikel</div>
+            <div class="data-model-columns">
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">artikel_id</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.bezeichnung">
+                    <span class="data-model-colname">bezeichnung</span>
+                    <span class="data-model-coltype">VARCHAR(100)</span>
+                </div>
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-colname">kategorie</span>
+                    <span class="data-model-coltype">VARCHAR(50)</span>
+                </div>
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-colname">einkaufspreis</span>
+                    <span class="data-model-coltype">DECIMAL(10,2)</span>
+                </div>
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-colname">verkaufspreis</span>
+                    <span class="data-model-coltype">DECIMAL(10,2)</span>
+                </div>
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-colname">lagerbestand</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="artikel.lieferant_id" style="border-left:3px solid var(--color-primary);">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">lieferant_id</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-colname">erstellt_am</span>
+                    <span class="data-model-coltype">DATE</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-model" style="margin-bottom:16px;">
+            <div class="data-model-header">lieferanten</div>
+            <div class="data-model-columns">
+                <div class="data-model-column hl-target" data-hl-group="lieferanten.lieferant_id" style="border-left:3px solid var(--color-primary);">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">lieferant_id</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="lieferanten.firmenname">
+                    <span class="data-model-colname">firmenname</span>
+                    <span class="data-model-coltype">VARCHAR(100)</span>
+                </div>
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-colname">kontaktperson</span>
+                    <span class="data-model-coltype">VARCHAR(100)</span>
+                </div>
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-colname">email</span>
+                    <span class="data-model-coltype">VARCHAR(100)</span>
+                </div>
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-colname">land</span>
+                    <span class="data-model-coltype">VARCHAR(50)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fragment fade-up" data-fragment-index="2" style="background:#EFF6FF; border-color:var(--color-primary);">
+            <div style="font-weight:700; color:var(--color-primary); font-size:28px; margin-bottom:8px;">
+                💡 Erkenntnis
+            </div>
+            <div style="font-size:28px;">
+                Die Daten liegen in <strong>zwei verschiedenen Tabellen</strong> — verbunden ueber
+                <code>lieferant_id</code>. Wir muessen die Tabellen <strong>verknuepfen</strong>.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nav-hint fragment fade-up" data-fragment-index="3">
+    <span>Mache eine Vorhersage</span>
+    <span class="nav-hint-arrow">↓</span>
+</div>

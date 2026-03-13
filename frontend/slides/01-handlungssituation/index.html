@@ -1,0 +1,159 @@
+<div class="section-header fragment fade-up" data-fragment-index="0">
+    <div class="section-icon">📋</div>
+    <h2>Deine Handlungssituation</h2>
+</div>
+
+<div class="story-box fragment fade-up" data-fragment-index="1">
+    Du bist <span class="story-character">Azubi im 2. Lehrjahr</span> bei der
+    <span class="story-character">TechHandel GmbH</span>, einem mittelstaendischen
+    Handelsunternehmen fuer Buerobedarf und Elektronik.<br><br>
+    Dein Abteilungsleiter <span class="story-character">Herr Weber</span> kommt auf dich zu:
+    <em>"Wir muessen fuer die Geschaeftsfuehrung verschiedene Auswertungen aus unserem
+    Warenwirtschaftssystem erstellen. Kannst du mir dabei helfen? Du hast Zugriff auf
+    die Datenbank — nutze SQL-Abfragen, um die benoetigten Informationen zu finden."</em>
+</div>
+
+<div class="fragment fade-up" data-fragment-index="2" style="margin-top: 24px;">
+    <h3 style="margin-bottom: 16px;">Das Datenmodell der TechHandel GmbH</h3>
+
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;">
+        <!-- artikel -->
+        <div class="data-model">
+            <div class="data-model-header">artikel</div>
+            <div class="data-model-columns">
+                <div class="data-model-column">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">artikel_id</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">bezeichnung</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">kategorie</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">einkaufspreis</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">verkaufspreis</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">lagerbestand</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">lieferant_id</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">erstellt_am</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- kunden -->
+        <div class="data-model">
+            <div class="data-model-header">kunden</div>
+            <div class="data-model-columns">
+                <div class="data-model-column">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">kunden_id</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">firmenname</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">vorname</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">nachname</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">ort</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">email</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- lieferanten -->
+        <div class="data-model">
+            <div class="data-model-header">lieferanten</div>
+            <div class="data-model-columns">
+                <div class="data-model-column">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">lieferant_id</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">firmenname</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">kontaktperson</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">email</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">land</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- bestellungen -->
+        <div class="data-model">
+            <div class="data-model-header">bestellungen</div>
+            <div class="data-model-columns">
+                <div class="data-model-column">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">bestell_id</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">kunden_id</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">bestelldatum</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">status</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">gesamtbetrag</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- bestellpositionen -->
+        <div class="data-model">
+            <div class="data-model-header">bestellpositionen</div>
+            <div class="data-model-columns">
+                <div class="data-model-column">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">position_id</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">bestell_id</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">artikel_id</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">menge</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">einzelpreis</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nav-hint fragment fade-up" data-fragment-index="3">
+    <span>Weiter zur ersten Aufgabe</span>
+    <span class="nav-hint-arrow">→</span>
+</div>
