@@ -1,0 +1,17 @@
+<!-- 15. Ausfuehrungsreihenfolge -->
+<section>
+<h2>Reihenfolge der Auswertung</h2>
+    <p>Marie: "Zum Schluss noch etwas Wichtiges: SQL wird nicht in der geschriebenen Reihenfolge ausgefuehrt!"</p>
+    <div class="exec-order">
+        <div class="step fragment fade-in-then-semi-out"><span class="step-number">1.</span> <code>FROM</code> - Tabelle waehlen</div>
+        <div class="step fragment fade-in-then-semi-out"><span class="step-number">2.</span> <code>WHERE</code> - Zeilen filtern</div>
+        <div class="step fragment fade-in-then-semi-out"><span class="step-number">3.</span> <code>GROUP BY</code> - Gruppieren</div>
+        <div class="step fragment fade-in-then-semi-out"><span class="step-number">4.</span> <code>HAVING</code> - Gruppen filtern</div>
+        <div class="step fragment fade-in-then-semi-out"><span class="step-number">5.</span> <code>SELECT</code> - Spalten waehlen</div>
+        <div class="step fragment fade-in-then-semi-out"><span class="step-number">6.</span> <code>ORDER BY</code> - Sortieren</div>
+        <div class="step fragment fade-in"><span class="step-number">7.</span> <code>LIMIT</code> - Begrenzen</div>
+    </div>
+    <p class="fragment fade-in hint-text" style="margin-top: 0.3em;">
+        Deshalb kann man in WHERE keine Aliase aus SELECT verwenden, aber in ORDER BY schon!
+    </p>
+</section>

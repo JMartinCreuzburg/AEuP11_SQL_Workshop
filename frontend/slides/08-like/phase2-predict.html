@@ -7,7 +7,7 @@
 <div style="max-width: 1200px; margin: 0 auto;">
     <div class="story-box fragment fade-up" data-fragment-index="0">
         <strong>Bevor du die SQL-Abfrage lernst:</strong> Ueberlege dir, wie das Ergebnis aussehen wird.
-        Was liefert die Datenbank zurueck, wenn du <em>alle Artikel mit "Pro" im Namen</em> abfragst?
+        Was liefert die Datenbank zurueck, wenn du <em>alle Chips mit Seriennummern, die mit '0110' beginnen</em>, abfragst?
     </div>
 
     <div class="prediction-container fragment fade-up" data-fragment-index="1" data-prediction="08-like">
@@ -17,19 +17,19 @@
             <div class="prediction-field">
                 <label>Welche Spalten wird das Ergebnis haben?</label>
                 <input type="text" name="pred-columns"
-                       placeholder="z.B. artikel_id, bezeichnung, kategorie, ...">
+                       placeholder="z.B. ChipsID, ChipSerienNr, tblBenutzer_BenutzerID">
             </div>
 
             <div class="prediction-field">
                 <label>Wie viele Zeilen wird das Ergebnis haben?</label>
                 <input type="number" name="pred-rows"
-                       placeholder="z.B. 3" min="0" max="1000">
+                       placeholder="z.B. 6" min="0" max="1000">
             </div>
 
             <div class="prediction-field">
                 <label>Beschreibe in eigenen Worten, was die Abfrage tun wird:</label>
                 <textarea name="pred-description"
-                          placeholder="z.B. Die Abfrage sucht alle Artikel, deren Name irgendwo den Text 'Pro' enthaelt..."></textarea>
+                          placeholder="z.B. Die Abfrage sucht alle Chips, deren Seriennummer mit '0110' beginnt..."></textarea>
             </div>
 
             <button type="button" class="btn btn-primary btn-predict" style="background:linear-gradient(135deg, var(--color-warning), #B45309);">

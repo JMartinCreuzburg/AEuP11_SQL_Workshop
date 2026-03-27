@@ -1,63 +1,57 @@
 <div class="section-header">
-    <div class="section-icon">🎯</div>
-    <h2>Aufgabe 11: Artikel ueber Durchschnittspreis</h2>
+    <h2>Aufgabe 11: Chips ueber Durchschnitt</h2>
     <div class="task-badge" style="margin-left:auto">Phase 1 — Anforderung</div>
 </div>
 
-<div class="story-box fragment fade-up" data-fragment-index="0">
-    <span class="story-character">Herr Weber:</span>
-    <em>"Zeige mir alle Artikel, die <span class="story-task">teurer als der Durchschnittspreis</span> sind.
-    Die Premium-Artikel brauchen besondere Aufmerksamkeit im Lager."</em>
+<div class="story-box">
+    <span class="story-character">Herr Nettmann:</span>
+    <em>"Welche Chips wurden haeufiger fuer Zutrittsversuche verwendet als der Chip von Aydin (Chip 4)?
+    Ich muss wissen, <span class="story-task">welche Chips besonders aktiv</span> sind."</em>
 </div>
 
-<div class="split-layout wide-left fragment fade-up" data-fragment-index="1" style="margin-top: 24px;">
+<div class="split-layout wide-left fragment fade-up" data-fragment-index="0" style="margin-top: 24px;">
     <!-- Mock ERP Frontend -->
     <div class="mock-erp">
         <div class="mock-erp-titlebar">
             <span class="mock-erp-dot red"></span>
             <span class="mock-erp-dot yellow"></span>
             <span class="mock-erp-dot green"></span>
-            <span class="mock-erp-title">TechHandel ERP — Premium-Artikel</span>
+            <span class="mock-erp-title">Autohaus Nettmann — Zutrittskontrolle — Aktive Chips</span>
         </div>
         <div class="mock-erp-content">
             <div class="mock-erp-nav">
-                <span class="mock-erp-nav-item active">Premium</span>
-                <span class="mock-erp-nav-item">Alle Artikel</span>
+                <span class="mock-erp-nav-item active">Aktive Chips</span>
+                <span class="mock-erp-nav-item">Alle Chips</span>
                 <span class="mock-erp-nav-item">Export</span>
             </div>
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>Bezeichnung</th>
-                        <th>Verkaufspreis</th>
+                        <th>tblChips_ChipsID</th>
+                        <th>Anzahl</th>
                         <th>Status</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Laptop ProBook 450</td>
-                        <td>899,99 EUR</td>
-                        <td style="color:#22C55E; font-weight:600;">&#10003; ueber Durchschnitt</td>
+                        <td>5</td>
+                        <td>~28</td>
+                        <td style="color:#22C55E; font-weight:600;">&#10003; ueber Chip 4</td>
                     </tr>
                     <tr>
-                        <td>Schreibtisch FlexDesk</td>
-                        <td>549,99 EUR</td>
-                        <td style="color:#22C55E; font-weight:600;">&#10003; ueber Durchschnitt</td>
+                        <td>12</td>
+                        <td>~28</td>
+                        <td style="color:#22C55E; font-weight:600;">&#10003; ueber Chip 4</td>
                     </tr>
-                    <tr>
-                        <td>Buerostuhl ErgoSit</td>
-                        <td>459,99 EUR</td>
-                        <td style="color:#22C55E; font-weight:600;">&#10003; ueber Durchschnitt</td>
-                    </tr>
-                    <tr>
-                        <td>Monitor UltraWide 34"</td>
-                        <td>449,99 EUR</td>
-                        <td style="color:#22C55E; font-weight:600;">&#10003; ueber Durchschnitt</td>
+                    <tr style="opacity:0.4;">
+                        <td>4</td>
+                        <td>~5</td>
+                        <td style="color:#999;">Referenzwert (Aydin)</td>
                     </tr>
                 </tbody>
             </table>
             <div style="padding:12px 20px; font-size:18px; color:var(--color-text-light); border-top:1px solid #e5e7eb;">
-                Durchschnittspreis aller Artikel: <strong>~314,62 EUR</strong>
+                Anzahl Zutrittsversuche Chip 4 (Aydin): <strong>~5</strong>
             </div>
         </div>
     </div>
@@ -68,23 +62,23 @@
             Das Problem
         </div>
         <div class="card" style="margin-bottom:16px; font-size:28px;">
-            Wir kennen den Durchschnittspreis nicht im Voraus — er muss <strong>erst berechnet</strong> werden.
+            Wir kennen die Anzahl von Chip 4 nicht im Voraus — sie muss <strong>erst berechnet</strong> werden.
         </div>
 
         <div class="card" style="margin-bottom:16px; font-size:28px; border-left:3px solid var(--color-warning);">
             Koennen wir eine <strong>Abfrage in einer Abfrage</strong> verschachteln?
             <div style="font-size:24px; color:var(--color-text-light); margin-top:8px;">
-                1. Innere Abfrage: Durchschnittspreis berechnen<br>
-                2. Aeussere Abfrage: Artikel filtern, die darueber liegen
+                1. Innere Abfrage: Anzahl fuer Chip 4 berechnen<br>
+                2. Aeussere Abfrage: Chips filtern, die darueber liegen
             </div>
         </div>
 
-        <div class="card fragment fade-up" data-fragment-index="2" style="background:#EFF6FF; border-color:var(--color-primary);">
+        <div class="card fragment fade-up" data-fragment-index="1" style="background:#EFF6FF; border-color:var(--color-primary);">
             <div style="font-weight:700; color:var(--color-primary); font-size:28px; margin-bottom:8px;">
                 💡 Erkenntnis
             </div>
             <div style="font-size:28px;">
-                Wir brauchen eine <strong>Unterabfrage (Subselect)</strong> — eine SQL-Abfrage innerhalb einer anderen.
+                Wir brauchen eine <strong>Unterabfrage (Subselect)</strong>, die zuerst die Anzahl von Chip 4 ermittelt.
             </div>
         </div>
     </div>

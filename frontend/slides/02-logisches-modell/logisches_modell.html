@@ -1,0 +1,112 @@
+<div style="margin-top: 8px;">
+    <h3 style="margin-bottom: 16px;">Das Datenmodell der RFID-Zutrittskontrolle</h3>
+
+    <div style="position: relative; width: 1500px; height: 580px; margin: 0 auto; transform: scale(1.2); transform-origin: top center;">
+
+        <!-- SVG relationship lines (behind tables) -->
+        <svg viewBox="0 0 1500 580" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;">
+            <!-- Benutzer.BenutzerID PK → Chips.tblBenutzer_BenutzerID FK -->
+            <path d="M 240 49 C 345 49, 345 105, 450 105" fill="none" stroke="#7C3AED" stroke-width="2.5"/>
+            <!-- Chips.ChipsID PK → Zutrittsversuche.tblChips_ChipsID FK -->
+            <path d="M 900 49 C 1000 49, 1000 105, 1100 105" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+            <!-- Chips.ChipsID PK → Berechtigung.tblChips_ChipsID FK -->
+            <!-- <path d="M 550 49 C 550 250, 550 250, 550 449" fill="none" stroke="#2563EB" stroke-width="2.5"/> -->
+            <!-- Reader.ReaderID PK → Berechtigung.tblReader_ReaderID FK -->
+            <!-- <path d="M 240 449 C 360 449, 360 477, 480 477" fill="none" stroke="#059669" stroke-width="2.5"/> -->
+            <!-- Reader.ReaderID PK → Zutrittsversuche.tblReader_ReaderID FK -->
+            <!-- <path d="M 240 449 C 670 449, 670 133, 1100 133" fill="none" stroke="#059669" stroke-width="2.5"/> -->
+        </svg>
+
+        <!-- tblBenutzer — top left -->
+        <div class="data-model" style="position: absolute; top: 0; left: 0; width: 240px; z-index: 1; overflow: visible;">
+            <div class="data-model-header">tblBenutzer</div>
+            <div class="data-model-columns">
+                <div class="data-model-column">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">BenutzerID</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">Nachname</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- tblChips — center top -->
+        <div class="data-model" style="position: absolute; top: 0; left: 450px; width: 450px; z-index: 1; overflow: visible;">
+            <div class="data-model-header">tblChips</div>
+            <div class="data-model-columns">
+                <div class="data-model-column">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">ChipsID</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">ChipSerienNr</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">tblBenutzer_BenutzerID</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- tblReader — top right -->
+        <!--<div class="data-model" style="position: absolute; top: 400px; left: 0px; width: 240px; z-index: 1; overflow: visible;">
+            <div class="data-model-header">tblReader</div>
+            <div class="data-model-columns">
+                <div class="data-model-column">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">ReaderID</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">Bezeichnung</span>
+                </div>
+            </div>
+        </div>-->
+
+        <!-- tblBerechtigung — bottom left -->
+        <!--<div class="data-model" style="position: absolute; top: 400px; left: 480px; width: 430px; z-index: 1; overflow: visible;">
+            <div class="data-model-header">tblBerechtigung</div>
+            <div class="data-model-columns">
+                <div class="data-model-column">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">tblChips_ChipsID</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">tblReader_ReaderID</span>
+                </div>
+            </div>
+        </div>-->
+
+        <!-- tblZutrittsversuche — bottom right -->
+        <div class="data-model" style="position: absolute; top: 0px; right: 0; width: 400px; z-index: 1; overflow: visible;">
+            <div class="data-model-header">tblZutrittsversuche</div>
+            <div class="data-model-columns">
+                <div class="data-model-column">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">ZutrittsversuchID</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">Zeitstempel</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">tblChips_ChipsID</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">tblReader_ReaderID</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">Ergebnis</span>
+                </div>
+                <div class="data-model-column">
+                    <span class="data-model-colname">DB_User</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

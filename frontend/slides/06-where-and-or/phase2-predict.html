@@ -7,7 +7,7 @@
 <div style="max-width: 1200px; margin: 0 auto;">
     <div class="story-box fragment fade-up" data-fragment-index="0">
         <strong>Bevor du die SQL-Abfrage lernst:</strong> Ueberlege dir, wie das Ergebnis aussehen wird.
-        Was liefert die Datenbank zurueck, wenn du <em>alle Elektronik-Artikel unter 200 Euro</em> abfragst?
+        Was liefert die Datenbank zurueck, wenn du <em>alle Zutrittsversuche von Chip 5 am Reader 4</em> abfragst?
     </div>
 
     <div class="prediction-container fragment fade-up" data-fragment-index="1" data-prediction="06-where-and-or">
@@ -17,19 +17,19 @@
             <div class="prediction-field">
                 <label>Welche Spalten wird das Ergebnis haben?</label>
                 <input type="text" name="pred-columns"
-                       placeholder="z.B. artikel_id, bezeichnung, kategorie, ...">
+                       placeholder="z.B. ZutrittsversuchID, Zeitstempel, ...">
             </div>
 
             <div class="prediction-field">
                 <label>Wie viele Zeilen wird das Ergebnis haben?</label>
                 <input type="number" name="pred-rows"
-                       placeholder="z.B. 2" min="0" max="1000">
+                       placeholder="z.B. 10" min="0" max="1000">
             </div>
 
             <div class="prediction-field">
                 <label>Beschreibe in eigenen Worten, was die Abfrage tun wird:</label>
                 <textarea name="pred-description"
-                          placeholder="z.B. Die Abfrage filtert nach Elektronik-Artikeln, die gleichzeitig weniger als 200 Euro kosten..."></textarea>
+                          placeholder="z.B. Die Abfrage filtert nach Zutrittsversuchen, bei denen gleichzeitig Chip 5 und Reader 4 betroffen sind..."></textarea>
             </div>
 
             <button type="button" class="btn btn-primary btn-predict" style="background:linear-gradient(135deg, var(--color-warning), #B45309);">

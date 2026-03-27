@@ -1,69 +1,74 @@
 <div class="section-header">
-    <div class="section-icon">🎯</div>
-    <h2>Aufgabe 6: Katalog-Preisliste</h2>
+    <h2>Aufgabe 6: Chronologische Sortierung</h2>
     <div class="task-badge" style="margin-left:auto">Phase 1 — Anforderung</div>
 </div>
 
-<div class="story-box fragment fade-up" data-fragment-index="0">
-    <span class="story-character">Herr Weber:</span>
-    <em>"Sortiere die Artikelliste nach Verkaufspreis — <span class="story-task">teuerste zuerst</span>
-    — fuer den neuen Katalog."</em>
+<div class="story-box">
+    <span class="story-character">Herr Nettmann:</span>
+    <em>"Sortiere mir bitte alle Zutrittsversuche nach Zeitstempel — <span class="story-task">die neuesten zuerst</span>."</em>
 </div>
 
-<div class="split-layout wide-left fragment fade-up" data-fragment-index="1" style="margin-top: 24px;">
+<div class="split-layout wide-left fragment fade-up" data-fragment-index="0" style="margin-top: 24px;">
     <!-- Mock ERP Frontend -->
     <div class="mock-erp">
         <div class="mock-erp-titlebar">
             <span class="mock-erp-dot red"></span>
             <span class="mock-erp-dot yellow"></span>
             <span class="mock-erp-dot green"></span>
-            <span class="mock-erp-title">TechHandel ERP — Katalog Preisliste</span>
+            <span class="mock-erp-title">Autohaus Nettmann — Zutrittskontrolle — Zutrittsprotokoll</span>
         </div>
         <div class="mock-erp-content">
             <div class="mock-erp-nav">
-                <span class="mock-erp-nav-item active">Preisliste</span>
-                <span class="mock-erp-nav-item">Katalog</span>
+                <span class="mock-erp-nav-item active">Protokoll</span>
+                <span class="mock-erp-nav-item">Reader</span>
                 <span class="mock-erp-nav-item">Export</span>
             </div>
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th class="hl-source" data-hl-group="artikel.bezeichnung">Bezeichnung</th>
-                        <th class="hl-source" data-hl-group="artikel.verkaufspreis">VK-Preis ↓</th>
+                        <th class="hl-source" data-hl-group="zutritt.id">ID</th>
+                        <th class="hl-source" data-hl-group="zutritt.zeitstempel">Zeitstempel ↓</th>
+                        <th class="hl-source" data-hl-group="zutritt.chip">ChipsID</th>
+                        <!--<th class="hl-source" data-hl-group="zutritt.reader">ReaderID</th>-->
+                        <th class="hl-source" data-hl-group="zutritt.ergebnis">Ergebnis</th>
+                        <th class="hl-source" data-hl-group="zutritt.dbuser">DB_User</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Laptop ProBook 450</td>
-                        <td class="hl-source" data-hl-group="artikel.verkaufspreis">899,99 €</td>
+                        <td class="hl-source" data-hl-group="zutritt.id">84</td>
+                        <td class="hl-source" data-hl-group="zutritt.zeitstempel">2025-06-06 16:45:00</td>
+                        <td class="hl-source" data-hl-group="zutritt.chip">3</td>
+                        <!-- <td class="hl-source" data-hl-group="zutritt.reader">2</td> -->
+                        <td class="hl-source" data-hl-group="zutritt.ergebnis">Zutritt</td>
+                        <td class="hl-source" data-hl-group="zutritt.dbuser">rfidSystem</td>
                     </tr>
                     <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Schreibtisch FlexDesk</td>
-                        <td class="hl-source" data-hl-group="artikel.verkaufspreis">549,99 €</td>
+                        <td class="hl-source" data-hl-group="zutritt.id">83</td>
+                        <td class="hl-source" data-hl-group="zutritt.zeitstempel">2025-06-06 16:30:00</td>
+                        <td class="hl-source" data-hl-group="zutritt.chip">5</td>
+                        <!-- <td class="hl-source" data-hl-group="zutritt.reader">1</td> -->
+                        <td class="hl-source" data-hl-group="zutritt.ergebnis">Zutritt</td>
+                        <td class="hl-source" data-hl-group="zutritt.dbuser">rfidSystem</td>
                     </tr>
                     <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Buerostuhl ErgoSit</td>
-                        <td class="hl-source" data-hl-group="artikel.verkaufspreis">459,99 €</td>
+                        <td class="hl-source" data-hl-group="zutritt.id">82</td>
+                        <td class="hl-source" data-hl-group="zutritt.zeitstempel">2025-06-06 14:10:00</td>
+                        <td class="hl-source" data-hl-group="zutritt.chip">2</td>
+                        <!-- <td class="hl-source" data-hl-group="zutritt.reader">3</td> -->
+                        <td class="hl-source" data-hl-group="zutritt.ergebnis">Abgelehnt</td>
+                        <td class="hl-source" data-hl-group="zutritt.dbuser">rfidSystem</td>
                     </tr>
                     <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Monitor UltraWide 34"</td>
-                        <td class="hl-source" data-hl-group="artikel.verkaufspreis">449,99 €</td>
+                        <td class="hl-source" data-hl-group="zutritt.id">81</td>
+                        <td class="hl-source" data-hl-group="zutritt.zeitstempel">2025-06-06 08:02:00</td>
+                        <td class="hl-source" data-hl-group="zutritt.chip">4</td>
+                        <!-- <td class="hl-source" data-hl-group="zutritt.reader">1</td> -->
+                        <td class="hl-source" data-hl-group="zutritt.ergebnis">Zutritt</td>
+                        <td class="hl-source" data-hl-group="zutritt.dbuser">rfidSystem</td>
                     </tr>
-                    <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Tastatur MechPro</td>
-                        <td class="hl-source" data-hl-group="artikel.verkaufspreis">79,99 €</td>
-                    </tr>
-                    <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Webcam HD Pro</td>
-                        <td class="hl-source" data-hl-group="artikel.verkaufspreis">64,99 €</td>
-                    </tr>
-                    <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Kugelschreiber 10er-Pack</td>
-                        <td class="hl-source" data-hl-group="artikel.verkaufspreis">6,99 €</td>
-                    </tr>
-                    <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Druckerpapier A4 500Bl</td>
-                        <td class="hl-source" data-hl-group="artikel.verkaufspreis">4,99 €</td>
+                    <tr style="color:var(--color-text-light); font-style:italic;">
+                        <td colspan="6" style="text-align:center; padding:8px;">... und 80 weitere Zeilen</td>
                     </tr>
                 </tbody>
             </table>
@@ -76,58 +81,47 @@
             Welche Daten werden benoetigt?
         </div>
         <div class="data-model" style="margin-bottom:16px;">
-            <div class="data-model-header">artikel</div>
+            <div class="data-model-header">tblZutrittsversuche</div>
             <div class="data-model-columns">
                 <div class="data-model-column" style="opacity:0.4;">
                     <span class="data-model-pk">PK</span>
-                    <span class="data-model-colname">artikel_id</span>
+                    <span class="data-model-colname">ZutrittsversuchID</span>
                     <span class="data-model-coltype">INT</span>
                 </div>
-                <div class="data-model-column hl-target" data-hl-group="artikel.bezeichnung">
-                    <span class="data-model-colname">bezeichnung</span>
-                    <span class="data-model-coltype">VARCHAR(100)</span>
-                </div>
-                <div class="data-model-column" style="opacity:0.4;">
-                    <span class="data-model-colname">kategorie</span>
-                    <span class="data-model-coltype">VARCHAR(50)</span>
-                </div>
-                <div class="data-model-column" style="opacity:0.4;">
-                    <span class="data-model-colname">einkaufspreis</span>
-                    <span class="data-model-coltype">DECIMAL(10,2)</span>
-                </div>
-                <div class="data-model-column hl-target" data-hl-group="artikel.verkaufspreis">
-                    <span class="data-model-colname">verkaufspreis</span>
-                    <span class="data-model-coltype">DECIMAL(10,2)</span>
-                </div>
-                <div class="data-model-column" style="opacity:0.4;">
-                    <span class="data-model-colname">lagerbestand</span>
-                    <span class="data-model-coltype">INT</span>
+                <div class="data-model-column hl-target" data-hl-group="zutritt.zeitstempel">
+                    <span class="data-model-colname">Zeitstempel</span>
+                    <span class="data-model-coltype">TIMESTAMP</span>
                 </div>
                 <div class="data-model-column" style="opacity:0.4;">
                     <span class="data-model-fk">FK</span>
-                    <span class="data-model-colname">lieferant_id</span>
+                    <span class="data-model-colname">tblChips_ChipsID</span>
                     <span class="data-model-coltype">INT</span>
                 </div>
+                <!--<div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">tblReader_ReaderID</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>-->
                 <div class="data-model-column" style="opacity:0.4;">
-                    <span class="data-model-colname">erstellt_am</span>
-                    <span class="data-model-coltype">DATE</span>
+                    <span class="data-model-colname">Ergebnis</span>
+                    <span class="data-model-coltype">VARCHAR</span>
+                </div>
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-colname">DB_User</span>
+                    <span class="data-model-coltype">VARCHAR</span>
                 </div>
             </div>
         </div>
 
-        <div class="card fragment fade-up" data-fragment-index="2" style="background:#EFF6FF; border-color:var(--color-primary);">
+        <div class="card fragment fade-up" data-fragment-index="1" style="background:#EFF6FF; border-color:var(--color-primary);">
             <div style="font-weight:700; color:var(--color-primary); font-size:28px; margin-bottom:8px;">
                 💡 Erkenntnis
             </div>
             <div style="font-size:28px;">
-                Wir brauchen <code>bezeichnung</code> und <code>verkaufspreis</code>
-                — <strong>absteigend sortiert</strong> nach Preis.
+                Wir brauchen alle Daten — aber <strong>sortiert nach Zeitstempel</strong>
+                (absteigend).
             </div>
         </div>
     </div>
 </div>
 
-<div class="nav-hint fragment fade-up" data-fragment-index="3">
-    <span>Mache eine Vorhersage</span>
-    <span class="nav-hint-arrow">↓</span>
-</div>

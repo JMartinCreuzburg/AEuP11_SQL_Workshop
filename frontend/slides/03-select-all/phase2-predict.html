@@ -1,35 +1,35 @@
 <div class="section-header">
     <div class="section-icon">🔮</div>
-    <h2>Aufgabe 3: Deine Vorhersage</h2>
+    <h2>Aufgabe 1: Deine Vorhersage</h2>
     <div class="task-badge" style="margin-left:auto">Phase 2 — Vorhersage</div>
 </div>
 
 <div style="max-width: 1200px; margin: 0 auto;">
     <div class="story-box fragment fade-up" data-fragment-index="0">
         <strong>Bevor du die SQL-Abfrage lernst:</strong> Ueberlege dir, wie das Ergebnis aussehen wird.
-        Was liefert die Datenbank zurueck, wenn du nur <em>Artikel der Kategorie Elektronik</em> abfragst?
+        Was liefert die Datenbank zurueck, wenn du <em>alle Benutzer mit allen Informationen</em> abfragst?
     </div>
 
-    <div class="prediction-container fragment fade-up" data-fragment-index="1" data-prediction="04-where-basic">
+    <div class="prediction-container fragment fade-up" data-fragment-index="1" data-prediction="02-select-all">
         <h3>🔮 Was erwartest du?</h3>
 
         <form class="prediction-form">
             <div class="prediction-field">
                 <label>Welche Spalten wird das Ergebnis haben?</label>
                 <input type="text" name="pred-columns"
-                       placeholder="z.B. alle Spalten der Tabelle artikel">
+                       placeholder="z.B. BenutzerID, Nachname">
             </div>
 
             <div class="prediction-field">
                 <label>Wie viele Zeilen wird das Ergebnis haben?</label>
                 <input type="number" name="pred-rows"
-                       placeholder="z.B. 4" min="0" max="1000">
+                       placeholder="z.B. 7" min="0" max="1000">
             </div>
 
             <div class="prediction-field">
                 <label>Beschreibe in eigenen Worten, was die Abfrage tun wird:</label>
                 <textarea name="pred-description"
-                          placeholder="z.B. Die Abfrage filtert die Tabelle und zeigt nur Artikel der Kategorie Elektronik..."></textarea>
+                          placeholder="z.B. Die Abfrage holt alle Benutzer aus der Datenbank mit saemtlichen Spalten..."></textarea>
             </div>
 
             <button type="button" class="btn btn-primary btn-predict" style="background:linear-gradient(135deg, var(--color-warning), #B45309);">

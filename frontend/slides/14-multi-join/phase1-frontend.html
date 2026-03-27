@@ -1,13 +1,12 @@
 <div class="section-header">
-    <div class="section-icon">🎯</div>
-    <h2>Aufgabe 13: Kundenbestellungen komplett</h2>
+    <h2>Aufgabe 13: Vollstaendiges Zutrittsprotokoll</h2>
     <div class="task-badge" style="margin-left:auto">Phase 1 — Anforderung</div>
 </div>
 
 <div class="story-box fragment fade-up" data-fragment-index="0">
-    <span class="story-character">Herr Weber:</span>
-    <em>"Erstelle eine Uebersicht: <span class="story-task">Welcher Kunde hat welche Artikel bestellt?</span>
-    Ich brauche Kundenname, Artikelbezeichnung und Menge."</em>
+    <span class="story-character">Herr Nettmann:</span>
+    <em>"Ich brauche ein <span class="story-task">vollstaendiges Zutrittsprotokoll</span>
+    — mit dem Benutzernamen, der Reader-Bezeichnung, dem Zeitstempel und dem Ergebnis."</em>
 </div>
 
 <div class="split-layout wide-left fragment fade-up" data-fragment-index="1" style="margin-top: 24px;">
@@ -17,7 +16,7 @@
             <span class="mock-erp-dot red"></span>
             <span class="mock-erp-dot yellow"></span>
             <span class="mock-erp-dot green"></span>
-            <span class="mock-erp-title">TechHandel ERP — Bestelluebersicht</span>
+            <span class="mock-erp-title">Autohaus Nettmann — Zutrittskontrolle — Protokoll</span>
         </div>
         <div class="mock-erp-content" style="padding: 24px;">
             <!-- JOIN Chain Visualization -->
@@ -26,25 +25,30 @@
             </div>
             <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:24px;">
                 <div style="background:var(--color-primary); color:white; padding:12px 18px; border-radius:8px; font-weight:700; font-size:22px;">
-                    kunden
+                    tblZutrittsversuche
                 </div>
                 <div style="font-size:28px; color:var(--color-primary);">
-                    →<span style="font-size:16px; display:block; color:var(--color-text-light);">kunden_id</span>
+                    →<span style="font-size:16px; display:block; color:var(--color-text-light);">ChipsID</span>
                 </div>
                 <div style="background:var(--color-primary); color:white; padding:12px 18px; border-radius:8px; font-weight:700; font-size:22px;">
-                    bestellungen
+                    tblChips
                 </div>
                 <div style="font-size:28px; color:var(--color-primary);">
-                    →<span style="font-size:16px; display:block; color:var(--color-text-light);">bestell_id</span>
+                    →<span style="font-size:16px; display:block; color:var(--color-text-light);">BenutzerID</span>
                 </div>
                 <div style="background:var(--color-primary); color:white; padding:12px 18px; border-radius:8px; font-weight:700; font-size:22px;">
-                    bestellpositionen
+                    tblBenutzer
+                </div>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:24px;">
+                <div style="background:var(--color-primary); color:white; padding:12px 18px; border-radius:8px; font-weight:700; font-size:22px;">
+                    tblZutrittsversuche
                 </div>
                 <div style="font-size:28px; color:var(--color-primary);">
-                    →<span style="font-size:16px; display:block; color:var(--color-text-light);">artikel_id</span>
+                    →<span style="font-size:16px; display:block; color:var(--color-text-light);">ReaderID</span>
                 </div>
                 <div style="background:var(--color-primary); color:white; padding:12px 18px; border-radius:8px; font-weight:700; font-size:22px;">
-                    artikel
+                    tblReader
                 </div>
             </div>
 
@@ -55,24 +59,39 @@
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>Firmenname</th>
+                        <th>Nachname</th>
                         <th>Bezeichnung</th>
-                        <th>Menge</th>
+                        <th>Zeitstempel</th>
+                        <th>Ergebnis</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr style="background:rgba(34,197,94,0.10); font-weight:600;">
-                        <td>TechStart GmbH</td>
-                        <td>Laptop ProBook 450</td>
-                        <td>2</td>
+                        <td>Nettmann</td>
+                        <td>Lager</td>
+                        <td>2025-01-06 07:02:11</td>
+                        <td>Zutritt</td>
                     </tr>
                     <tr style="background:rgba(34,197,94,0.10); font-weight:600;">
-                        <td>TechStart GmbH</td>
-                        <td>Monitor UltraWide 34"</td>
-                        <td>2</td>
+                        <td>Schmidt</td>
+                        <td>Werkstatt</td>
+                        <td>2025-01-06 07:15:33</td>
+                        <td>Zutritt</td>
+                    </tr>
+                    <tr style="background:rgba(34,197,94,0.10); font-weight:600;">
+                        <td>Aydin</td>
+                        <td>Buero</td>
+                        <td>2025-01-06 07:45:02</td>
+                        <td>Zutritt</td>
+                    </tr>
+                    <tr style="background:rgba(239,68,68,0.10); font-weight:600;">
+                        <td>Becker</td>
+                        <td>Buero</td>
+                        <td>2025-01-06 08:12:45</td>
+                        <td>Abgewiesen</td>
                     </tr>
                     <tr style="opacity:0.5;">
-                        <td colspan="3" style="text-align:center; font-style:italic;">... weitere Zeilen</td>
+                        <td colspan="4" style="text-align:center; font-style:italic;">... weitere Zeilen (84 insgesamt)</td>
                     </tr>
                 </tbody>
             </table>
@@ -86,16 +105,16 @@
         </div>
         <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
             <div class="card" style="padding:12px 16px; font-size:22px;">
-                <strong>kunden</strong> — Firmenname des Kunden
+                <strong>tblZutrittsversuche</strong> — Zeitstempel und Ergebnis
             </div>
             <div class="card" style="padding:12px 16px; font-size:22px;">
-                <strong>bestellungen</strong> — verbindet Kunde mit Bestellung
+                <strong>tblChips</strong> — verbindet Zutrittsversuch mit Benutzer
             </div>
             <div class="card" style="padding:12px 16px; font-size:22px;">
-                <strong>bestellpositionen</strong> — Menge und Artikelzuordnung
+                <strong>tblBenutzer</strong> — Nachname des Benutzers
             </div>
             <div class="card" style="padding:12px 16px; font-size:22px;">
-                <strong>artikel</strong> — Artikelbezeichnung
+                <strong>tblReader</strong> — Bezeichnung des Readers
             </div>
         </div>
 
@@ -104,7 +123,7 @@
                 💡 Erkenntnis
             </div>
             <div style="font-size:28px;">
-                Die Informationen stecken in <strong>vier verschiedenen Tabellen</strong> — wir brauchen eine <strong>Kette von JOINs</strong>.
+                Die Daten liegen in <strong>vier verschiedenen Tabellen</strong> — wir brauchen <strong>mehrere JOINs</strong>.
             </div>
         </div>
     </div>

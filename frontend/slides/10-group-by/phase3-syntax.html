@@ -1,5 +1,4 @@
 <div class="section-header">
-    <div class="section-icon">📖</div>
     <h2>SQL-Syntax: GROUP BY</h2>
     <div class="task-badge" style="margin-left:auto">Phase 3 — Syntax</div>
 </div>
@@ -10,14 +9,14 @@
     <div class="card" style="text-align:center; padding: 48px; margin-bottom: 32px;">
         <div style="font-size: 56px; font-family: var(--font-code); line-height: 1.8; letter-spacing: 0.02em;">
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="4" style="font-size:56px;">SELECT</span>
-            <span class="fragment fade-in sql-column" data-fragment-index="5" style="font-size:56px;"> kategorie</span><span class="fragment fade-in sql-comma" data-fragment-index="6" style="font-size:56px;">,</span>
-            <span class="fragment fly-in-right sql-function" data-fragment-index="6" data-exec-step="select-group" style="font-size:56px;"> COUNT(*) AS anzahl</span>
+            <span class="fragment fade-in sql-column" data-fragment-index="5" style="font-size:56px;"> Spalte</span><span class="fragment fade-in sql-comma" data-fragment-index="6" style="font-size:56px;">,</span>
+            <span class="fragment fly-in-right sql-function" data-fragment-index="6" data-exec-step="select-group" style="font-size:56px;"> COUNT(*) AS Alias</span>
             <br>
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="0" style="font-size:56px;">FROM</span>
-            <span class="fragment fly-in-right sql-table" data-fragment-index="1" data-exec-step="from" style="font-size:56px;"> artikel</span>
+            <span class="fragment fly-in-right sql-table" data-fragment-index="1" data-exec-step="from" style="font-size:56px;"> Tabelle</span>
             <br>
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="2" style="font-size:56px;">GROUP BY</span>
-            <span class="fragment fade-in sql-column" data-fragment-index="3" data-exec-step="group" style="font-size:56px;"> kategorie</span><span class="fragment fade-in sql-semicolon" data-fragment-index="7" data-exec-step="result" style="font-size:56px;">;</span>
+            <span class="fragment fade-in sql-column" data-fragment-index="3" data-exec-step="group" style="font-size:56px;"> Spalte</span><span class="fragment fade-in sql-semicolon" data-fragment-index="7" data-exec-step="result" style="font-size:56px;">;</span>
         </div>
     </div>
 
@@ -36,7 +35,7 @@
         <div class="card fragment fade-up" data-fragment-index="6"
              style="border-top: 4px solid var(--color-function);">
             <div style="font-family:var(--font-code); font-weight:700; color:var(--color-function); font-size:36px; margin-bottom:12px;">
-                COUNT(*) AS anzahl
+                COUNT(*) AS Alias
             </div>
             <div style="font-size:28px;">
                 <strong>Zaehlt pro Gruppe</strong> — gibt die Anzahl der Zeilen in jeder Gruppe zurueck.
@@ -59,10 +58,10 @@
     <div class="fragment fade-up" data-fragment-index="0" style="position: relative;">
         <!-- Step indicators above table -->
         <div class="exec-step-label exec-step-label-from" style="display:none; margin-bottom: 8px; font-size: 24px; color: var(--color-table); font-weight: 700; text-align: center;">
-            Schritt 1: Tabelle artikel gefunden — alle 8 Zeilen verfuegbar
+            Schritt 1: Tabelle tblZutrittsversuche gefunden — alle 84 Zeilen verfuegbar
         </div>
         <div class="exec-step-label exec-step-label-group" style="display:none; margin-bottom: 8px; font-size: 24px; color: var(--color-keyword); font-weight: 700; text-align: center;">
-            Schritt 2: GROUP BY kategorie — 3 Gruppen gebildet
+            Schritt 2: GROUP BY Ergebnis — 2 Gruppen gebildet
         </div>
         <div class="exec-step-label exec-step-label-select-group" style="display:none; margin-bottom: 8px; font-size: 24px; color: var(--color-function); font-weight: 700; text-align: center;">
             Schritt 3: SELECT zaehlt pro Gruppe
@@ -71,108 +70,90 @@
         <table class="data-table exec-demo-table" style="font-size: 22px;">
             <thead>
                 <tr>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">artikel_id</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">bezeichnung</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">kategorie</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">einkaufspreis</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">verkaufspreis</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">lagerbestand</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">lieferant_id</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">erstellt_am</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">ZutrittsversuchID</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">Zeitstempel</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">tblChips_ChipsID</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">tblReader_ReaderID</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">Ergebnis</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">DB_User</th>
                 </tr>
             </thead>
             <tbody>
                 <tr data-exec-row data-exec-group="1">
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Laptop ProBook 450</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Elektronik</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">620,00</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">899,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">25</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-03-10 07:30</td>
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-01-15</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">gestattet</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfid_system</td>
                 </tr>
                 <tr data-exec-row data-exec-group="1">
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">2</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Monitor UltraWide 34"</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Elektronik</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">280,00</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">449,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">18</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-02-01</td>
-                </tr>
-                <tr data-exec-row data-exec-group="1">
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">3</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Tastatur MechPro</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Elektronik</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">45,00</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">79,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">50</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-01-20</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-03-10 07:45</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">gestattet</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfid_system</td>
                 </tr>
                 <tr data-exec-row data-exec-group="2">
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">4</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Schreibtisch FlexDesk</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Moebel</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">320,00</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">549,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">12</td>
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">3</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-03-01</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-03-10 08:02</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">3</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">3</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">abgelehnt</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfid_system</td>
+                </tr>
+                <tr data-exec-row data-exec-group="1">
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">4</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-03-10 08:15</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">4</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">gestattet</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfid_system</td>
                 </tr>
                 <tr data-exec-row data-exec-group="2">
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">5</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Buerostuhl ErgoSit</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Moebel</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">280,00</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">459,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">8</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">3</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-02-15</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-03-10 08:30</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">5</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">4</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">abgelehnt</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfid_system</td>
                 </tr>
-                <tr data-exec-row data-exec-group="3">
+                <tr data-exec-row data-exec-group="1">
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">6</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Druckerpapier A4 500Bl</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Buero</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2,80</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">4,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">200</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-03-10 09:00</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">2</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-01-10</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">gestattet</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfid_system</td>
                 </tr>
-                <tr data-exec-row data-exec-group="3">
+                <tr data-exec-row data-exec-group="2">
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">7</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Kugelschreiber 10er-Pack</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Buero</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">3,50</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">6,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">150</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-01-10</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-03-10 09:12</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">6</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">3</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">abgelehnt</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfid_system</td>
                 </tr>
                 <tr data-exec-row data-exec-group="1">
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">8</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Webcam HD Pro</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Elektronik</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">38,00</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">64,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">35</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-03-10 09:30</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2</td>
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-03-10</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">gestattet</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfid_system</td>
                 </tr>
             </tbody>
         </table>
 
         <!-- Result summary -->
         <div class="exec-result-summary" style="display:none; margin-top: 12px; padding: 14px 20px; background: var(--color-success-light); border: 2px solid var(--color-success); border-radius: var(--radius-sm); font-size: 24px; color: #065F46;">
-            <strong>Ergebnis:</strong> 3 Zeilen: Elektronik = 4, Moebel = 2, Buero = 2
+            <strong>Ergebnis:</strong> 2 Zeilen: gestattet = ~44, abgelehnt = ~40
         </div>
     </div>
 
     <!-- Summary -->
-    <div class="card fragment fade-up" data-fragment-index="9"
+    <!--<div class="card fragment fade-up" data-fragment-index="9"
          style="margin-top: 24px; background: linear-gradient(135deg, #EFF6FF, #F0F9FF); border: 2px solid var(--color-primary);">
         <div style="display:flex; align-items:center; gap:16px;">
             <span style="font-size:36px;">💡</span>
@@ -189,4 +170,4 @@
 <div class="nav-hint fragment fade-up" data-fragment-index="10">
     <span>Jetzt selbst ausprobieren!</span>
     <span class="nav-hint-arrow">↓</span>
-</div>
+</div>->>

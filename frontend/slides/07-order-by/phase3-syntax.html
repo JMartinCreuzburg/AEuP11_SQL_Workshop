@@ -1,5 +1,4 @@
 <div class="section-header">
-    <div class="section-icon">📖</div>
     <h2>SQL-Syntax: ORDER BY</h2>
     <div class="task-badge" style="margin-left:auto">Phase 3 — Syntax</div>
 </div>
@@ -10,13 +9,13 @@
     <div class="card" style="text-align:center; padding: 48px; margin-bottom: 32px;">
         <div style="font-size: 56px; font-family: var(--font-code); line-height: 1.8; letter-spacing: 0.02em;">
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="2" style="font-size:56px;">SELECT</span>
-            <span class="fragment fly-in-right sql-column" data-fragment-index="3" data-exec-step="select-cols" style="font-size:56px;"> bezeichnung<span class="sql-comma">,</span> verkaufspreis</span>
+            <span class="fragment scale-up sql-star" data-fragment-index="3" data-exec-step="select-all" style="font-size:64px;"> * </span>
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="0" data-exec-step="from" style="font-size:56px;"> FROM</span>
-            <span class="fragment fly-in-right sql-table" data-fragment-index="1" style="font-size:56px;"> artikel</span>
+            <span class="fragment fly-in-right sql-table" data-fragment-index="1" style="font-size:56px;"> Tabelle</span>
             <br>
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="4" style="font-size:56px;">ORDER BY</span>
-            <span class="fragment fade-in sql-column" data-fragment-index="5" style="font-size:56px;"> verkaufspreis</span>
-            <span class="fragment scale-up sql-keyword" data-fragment-index="6" data-exec-step="order" style="font-size:56px;"> DESC</span><span class="fragment fade-in sql-semicolon" data-fragment-index="7" data-exec-step="result" style="font-size:56px;">;</span>
+            <span class="fragment fade-in sql-column" data-fragment-index="5" style="font-size:56px;"> Spalte</span>
+            <span class="fragment scale-up sql-keyword" data-fragment-index="6" data-exec-step="order" style="font-size:56px;"> DESC/ASC</span><span class="fragment fade-in sql-semicolon" data-fragment-index="7" data-exec-step="result" style="font-size:56px;">;</span>
         </div>
     </div>
 
@@ -60,90 +59,80 @@
     <div class="fragment fade-up" data-fragment-index="0" style="position: relative;">
         <!-- Step indicators above table -->
         <div class="exec-step-label exec-step-label-from" style="display:none; margin-bottom: 8px; font-size: 24px; color: var(--color-table); font-weight: 700; text-align: center;">
-            Schritt 1: Tabelle artikel gefunden — alle 8 Zeilen verfuegbar
+            Schritt 1: Tabelle tblZutrittsversuche gefunden — alle 84 Zeilen verfuegbar
         </div>
-        <div class="exec-step-label exec-step-label-select-cols" style="display:none; margin-bottom: 8px; font-size: 24px; color: var(--color-column); font-weight: 700; text-align: center;">
-            Schritt 2: 2 Spalten ausgewaehlt (bezeichnung, verkaufspreis)
+        <div class="exec-step-label exec-step-label-select-all" style="display:none; margin-bottom: 8px; font-size: 24px; color: var(--color-star); font-weight: 700; text-align: center;">
+            Schritt 2: Alle 6 Spalten ausgewaehlt
         </div>
         <div class="exec-step-label exec-step-label-order" style="display:none; margin-bottom: 8px; font-size: 24px; color: var(--color-keyword); font-weight: 700; text-align: center;">
-            Schritt 3: Ergebnisse nach verkaufspreis absteigend sortiert
+            Schritt 3: Ergebnisse nach Zeitstempel absteigend sortiert
         </div>
 
         <table class="data-table exec-demo-table" style="font-size: 22px;">
             <thead>
                 <tr>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">artikel_id</th>
-                    <th data-exec-col="selected" style="font-size:22px; padding:8px 12px;">bezeichnung</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">kategorie</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">einkaufspreis</th>
-                    <th data-exec-col="selected" style="font-size:22px; padding:8px 12px;">verkaufspreis</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">lagerbestand</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">lieferant_id</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">erstellt_am</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">ZutrittsversuchID</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">Zeitstempel</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">tblChips_ChipsID</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">tblReader_ReaderID</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">Ergebnis</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">DB_User</th>
                 </tr>
             </thead>
             <tbody>
                 <tr data-exec-row>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
-                    <td data-exec-cell="selected" style="font-size:22px; padding:6px 12px;">Laptop ProBook 450</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Elektronik</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">620,00</td>
-                    <td data-exec-cell="selected" style="font-size:22px; padding:6px 12px;">899,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">25</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-01-15</td>
-                </tr>
-                <tr data-exec-row>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">84</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-06-06 16:45:00</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">3</td>
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">2</td>
-                    <td data-exec-cell="selected" style="font-size:22px; padding:6px 12px;">Monitor UltraWide 34"</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Elektronik</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">280,00</td>
-                    <td data-exec-cell="selected" style="font-size:22px; padding:6px 12px;">449,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">18</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-02-01</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Zutritt</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfidSystem</td>
                 </tr>
                 <tr data-exec-row>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">83</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-06-06 16:30:00</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">5</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Zutritt</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfidSystem</td>
+                </tr>
+                <tr data-exec-row>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">82</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-06-06 14:10:00</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2</td>
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">3</td>
-                    <td data-exec-cell="selected" style="font-size:22px; padding:6px 12px;">Tastatur MechPro</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Elektronik</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">45,00</td>
-                    <td data-exec-cell="selected" style="font-size:22px; padding:6px 12px;">79,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">50</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-01-20</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Abgelehnt</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfidSystem</td>
                 </tr>
                 <tr data-exec-row>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">81</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-06-06 08:02:00</td>
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">4</td>
-                    <td data-exec-cell="selected" style="font-size:22px; padding:6px 12px;">Schreibtisch FlexDesk</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Moebel</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">320,00</td>
-                    <td data-exec-cell="selected" style="font-size:22px; padding:6px 12px;">549,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">12</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">3</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-03-01</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Zutritt</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfidSystem</td>
                 </tr>
                 <tr style="color:var(--color-text-light); font-style:italic;">
-                    <td colspan="8" style="text-align:center; padding:8px; font-size:22px;">... und 4 weitere Zeilen</td>
+                    <td colspan="6" style="text-align:center; padding:8px; font-size:22px;">... und 80 weitere Zeilen</td>
                 </tr>
             </tbody>
         </table>
 
         <!-- Result summary -->
         <div class="exec-result-summary" style="display:none; margin-top: 12px; padding: 14px 20px; background: var(--color-success-light); border: 2px solid var(--color-success); border-radius: var(--radius-sm); font-size: 24px; color: #065F46;">
-            <strong>Ergebnis:</strong> 8 Zeilen × 2 Spalten — sortiert nach verkaufspreis (absteigend).
+            <strong>Ergebnis:</strong> 84 Zeilen × 6 Spalten — sortiert nach Zeitstempel (absteigend).
         </div>
     </div>
 
     <!-- Summary -->
-    <div class="card fragment fade-up" data-fragment-index="8"
+    <!--<div class="card fragment fade-up" data-fragment-index="8"
          style="margin-top: 24px; background: linear-gradient(135deg, #EFF6FF, #F0F9FF); border: 2px solid var(--color-primary);">
         <div style="display:flex; align-items:center; gap:16px;">
             <span style="font-size:36px;">💡</span>
             <div style="font-size:28px;">
                 <strong>Zusammengefasst:</strong>
-                <code style="font-size:30px;">SELECT bezeichnung, verkaufspreis FROM artikel ORDER BY verkaufspreis DESC;</code>
-                liest 2 Spalten und sortiert absteigend nach <code>verkaufspreis</code>.
+                <code style="font-size:30px;">SELECT * FROM tblZutrittsversuche ORDER BY Zeitstempel DESC;</code>
+                liest alle Spalten und sortiert absteigend nach <code>Zeitstempel</code>.
                 — Die Datenbank verarbeitet <code>FROM</code> zuerst, dann <code>SELECT</code>, dann <code>ORDER BY</code>.
             </div>
         </div>
@@ -153,4 +142,4 @@
 <div class="nav-hint fragment fade-up" data-fragment-index="9">
     <span>Jetzt selbst ausprobieren!</span>
     <span class="nav-hint-arrow">↓</span>
-</div>
+</div>-->

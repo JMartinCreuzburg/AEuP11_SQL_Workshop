@@ -1,5 +1,4 @@
 <div class="section-header">
-    <div class="section-icon">📖</div>
     <h2>SQL-Syntax: Aggregatfunktionen</h2>
     <div class="task-badge" style="margin-left:auto">Phase 3 — Syntax</div>
 </div>
@@ -12,12 +11,9 @@
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="2" style="font-size:56px;">SELECT</span>
             <span class="fragment fly-in-right sql-function" data-fragment-index="3" style="font-size:56px;"> COUNT(*)</span>
             <span class="fragment fade-in sql-keyword" data-fragment-index="4" style="font-size:56px;"> AS</span>
-            <span class="fragment fly-in-right sql-column" data-fragment-index="4" style="font-size:56px;"> anzahl</span><span class="fragment fade-in sql-comma" data-fragment-index="5" style="font-size:56px;">,</span><br>
-            <span class="fragment fly-in-right sql-function" data-fragment-index="5" style="font-size:56px;">AVG(verkaufspreis)</span>
-            <span class="fragment fade-in sql-keyword" data-fragment-index="6" style="font-size:56px;"> AS</span>
-            <span class="fragment fly-in-right sql-column" data-fragment-index="6" data-exec-step="aggregate" style="font-size:56px;"> durchschnittspreis</span><br>
+            <span class="fragment fly-in-right sql-column" data-fragment-index="4" data-exec-step="aggregate" style="font-size:56px;"> Alias</span><br>
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="0" style="font-size:56px;">FROM</span>
-            <span class="fragment fly-in-right sql-table" data-fragment-index="1" data-exec-step="from" style="font-size:56px;"> artikel</span><span class="fragment fade-in sql-semicolon" data-fragment-index="7" data-exec-step="result" style="font-size:56px;">;</span>
+            <span class="fragment fly-in-right sql-table" data-fragment-index="1" data-exec-step="from" style="font-size:56px;"> Tabelle</span><span class="fragment fade-in sql-semicolon" data-fragment-index="5" data-exec-step="result" style="font-size:56px;">;</span>
         </div>
     </div>
 
@@ -33,16 +29,6 @@
             </div>
         </div>
 
-        <div class="card fragment fade-up" data-fragment-index="5"
-             style="border-top: 4px solid var(--color-function);">
-            <div style="font-family:var(--font-code); font-weight:700; color:var(--color-function); font-size:36px; margin-bottom:12px;">
-                AVG()
-            </div>
-            <div style="font-size:28px;">
-                <strong>Berechnet den Durchschnitt</strong> — addiert alle Werte und teilt durch die Anzahl.
-            </div>
-        </div>
-
         <div class="card fragment fade-up" data-fragment-index="4"
              style="border-top: 4px solid var(--color-keyword);">
             <div style="font-family:var(--font-code); font-weight:700; color:var(--color-keyword); font-size:36px; margin-bottom:12px;">
@@ -53,13 +39,23 @@
             </div>
         </div>
 
-        <div class="card fragment fade-up" data-fragment-index="8"
-             style="border-top: 4px solid var(--color-function);">
-            <div style="font-family:var(--font-code); font-weight:700; color:var(--color-function); font-size:36px; margin-bottom:12px;">
-                SUM(), MIN(), MAX()
+        <div class="card fragment fade-up" data-fragment-index="4"
+             style="border-top: 4px solid var(--color-column);">
+            <div style="font-family:var(--font-code); font-weight:700; color:var(--color-column); font-size:36px; margin-bottom:12px;">
+                Alias
             </div>
             <div style="font-size:28px;">
-                <strong>Weitere Funktionen</strong> — Summe, Minimum und Maximum sind ebenfalls Aggregatfunktionen.
+                Der <strong>Alias-Name</strong> — so heisst die Ergebnis-Spalte in der Ausgabe.
+            </div>
+        </div>
+
+        <div class="card fragment fade-up" data-fragment-index="6"
+             style="border-top: 4px solid var(--color-function);">
+            <div style="font-family:var(--font-code); font-weight:700; color:var(--color-function); font-size:36px; margin-bottom:12px;">
+                SUM(), MIN(), MAX(), AVG()
+            </div>
+            <div style="font-size:28px;">
+                <strong>Weitere Funktionen</strong> — Summe, Minimum, Maximum und Durchschnitt sind ebenfalls Aggregatfunktionen.
             </div>
         </div>
     </div>
@@ -68,94 +64,84 @@
     <div class="fragment fade-up" data-fragment-index="0" style="position: relative;">
         <!-- Step indicators above table -->
         <div class="exec-step-label exec-step-label-from" style="display:none; margin-bottom: 8px; font-size: 24px; color: var(--color-table); font-weight: 700; text-align: center;">
-            Schritt 1: Tabelle artikel gefunden — alle 8 Zeilen verfuegbar
+            Schritt 1: Tabelle tblZutrittsversuche gefunden — alle 84 Zeilen verfuegbar
         </div>
         <div class="exec-step-label exec-step-label-aggregate" style="display:none; margin-bottom: 8px; font-size: 24px; color: var(--color-function); font-weight: 700; text-align: center;">
-            Schritt 2: Aggregatfunktionen berechnen — alle Zeilen werden zu einer zusammengefasst
+            Schritt 2: Aggregatfunktion berechnet — alle Zeilen werden zu einer zusammengefasst
         </div>
 
         <table class="data-table exec-demo-table" style="font-size: 22px;">
             <thead>
                 <tr>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">artikel_id</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">bezeichnung</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">kategorie</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">einkaufspreis</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">verkaufspreis</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">lagerbestand</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">lieferant_id</th>
-                    <th data-exec-col style="font-size:22px; padding:8px 12px;">erstellt_am</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">ZutrittsversuchID</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">Zeitstempel</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">tblChips_ChipsID</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">tblReader_ReaderID</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">Ergebnis</th>
+                    <th data-exec-col style="font-size:22px; padding:8px 12px;">DB_User</th>
                 </tr>
             </thead>
             <tbody>
                 <tr data-exec-row>
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Laptop ProBook 450</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Elektronik</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">620,00</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">899,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">25</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-07-01 07:02:11</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">3</td>
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-01-15</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Zutritt gestattet</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfid_user</td>
                 </tr>
                 <tr data-exec-row>
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">2</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Monitor UltraWide 34"</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Elektronik</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">280,00</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">449,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">18</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-02-01</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-07-01 07:15:34</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">5</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Zutritt gestattet</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfid_user</td>
                 </tr>
                 <tr data-exec-row>
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">3</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Tastatur MechPro</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Elektronik</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">45,00</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">79,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">50</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">1</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-01-20</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-07-01 07:22:05</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">12</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">3</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Zutritt abgelehnt</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfid_user</td>
                 </tr>
                 <tr data-exec-row>
                     <td data-exec-cell style="font-size:22px; padding:6px 12px;">4</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Schreibtisch FlexDesk</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Moebel</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">320,00</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">549,99</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">12</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">3</td>
-                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-03-01</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">2025-07-01 08:01:47</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">15</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">4</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">Zutritt gestattet</td>
+                    <td data-exec-cell style="font-size:22px; padding:6px 12px;">rfid_user</td>
                 </tr>
                 <tr style="color:var(--color-text-light); font-style:italic;">
-                    <td colspan="8" style="text-align:center; padding:8px; font-size:22px;">... und 4 weitere Zeilen</td>
+                    <td colspan="6" style="text-align:center; padding:8px; font-size:22px;">... und 80 weitere Zeilen</td>
                 </tr>
             </tbody>
         </table>
 
         <!-- Result summary -->
         <div class="exec-result-summary" style="display:none; margin-top: 12px; padding: 14px 20px; background: var(--color-success-light); border: 2px solid var(--color-success); border-radius: var(--radius-sm); font-size: 24px; color: #065F46;">
-            <strong>Ergebnis:</strong> 1 Zeile: anzahl = 8, durchschnittspreis ≈ 314,62
+            <strong>Ergebnis:</strong> 1 Zeile × 1 Spalte: Anzahl = 84
         </div>
     </div>
 
     <!-- Summary -->
-    <div class="card fragment fade-up" data-fragment-index="9"
+    <!--<div class="card fragment fade-up" data-fragment-index="7"
          style="margin-top: 24px; background: linear-gradient(135deg, #EFF6FF, #F0F9FF); border: 2px solid var(--color-primary);">
         <div style="display:flex; align-items:center; gap:16px;">
             <span style="font-size:36px;">💡</span>
             <div style="font-size:28px;">
                 <strong>Zusammengefasst:</strong>
-                Aggregatfunktionen fassen <strong>viele Zeilen zu einem Ergebnis</strong> zusammen.
-                Das Ergebnis hat nur <strong>eine Zeile</strong> mit den berechneten Kennzahlen.
-                — Die Datenbank verarbeitet <code>FROM</code> zuerst, dann <code>SELECT</code> mit den Aggregatfunktionen.
+                <code style="font-size:30px;">COUNT(*)</code> zaehlt <strong>alle Zeilen</strong> und fasst sie zu einem einzigen Ergebnis zusammen.
+                Das Ergebnis hat nur <strong>eine Zeile</strong> mit der berechneten Kennzahl.
+                — Die Datenbank verarbeitet <code>FROM</code> zuerst, dann <code>SELECT</code> mit der Aggregatfunktion.
             </div>
         </div>
     </div>
 </div>
 
-<div class="nav-hint fragment fade-up" data-fragment-index="10">
+<div class="nav-hint fragment fade-up" data-fragment-index="8">
     <span>Jetzt selbst ausprobieren!</span>
     <span class="nav-hint-arrow">↓</span>
-</div>
+</div>-->

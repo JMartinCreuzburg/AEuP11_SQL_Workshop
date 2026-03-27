@@ -1,0 +1,139 @@
+<div class="section-header">
+    <h2>Aufgabe 4: Zutritte nach Datum</h2>
+    <div class="task-badge" style="margin-left:auto">Phase 1 — Anforderung</div>
+</div>
+
+<div class="story-box">
+    <span class="story-character">Herr Nettmann:</span>
+    <em>"Wir hatten im November 2017 ein Sicherheitsproblem. Zeige mir alle Zutrittsversuche <span class="story-task">nach dem 1. November 2017</span>."</em>
+</div>
+
+<div class="split-layout wide-left fragment fade-up" data-fragment-index="0" style="margin-top: 24px;">
+    <!-- Mock ERP Frontend -->
+    <div class="mock-erp">
+        <div class="mock-erp-titlebar">
+            <span class="mock-erp-dot red"></span>
+            <span class="mock-erp-dot yellow"></span>
+            <span class="mock-erp-dot green"></span>
+            <span class="mock-erp-title">Autohaus Nettmann — Zutrittskontrolle — Sicherheitspruefung</span>
+        </div>
+        <div class="mock-erp-content">
+            <div class="mock-erp-nav">
+                <span class="mock-erp-nav-item active">Zutrittsprotokoll</span>
+                <span class="mock-erp-nav-item">Sicherheit</span>
+                <span class="mock-erp-nav-item">Zeitfilter</span>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ZutrittsversuchID</th>
+                        <th class="hl-source" data-hl-group="zutritt.zeitstempel">Zeitstempel</th>
+                        <th>ChipsID</th>
+                        <th>ReaderID</th>
+                        <th>Ergebnis</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="opacity:0.3;">
+                        <td>2275</td>
+                        <td>2017-04-27 17:52:15</td>
+                        <td>15</td>
+                        <td>2</td>
+                        <td>Zutritt abgelehnt</td>
+                    </tr>
+                    <tr style="opacity:0.3;">
+                        <td>2279</td>
+                        <td>2017-04-27 17:52:24</td>
+                        <td>3</td>
+                        <td>4</td>
+                        <td>Zutritt gestattet</td>
+                    </tr>
+                    <tr style="opacity:0.3;">
+                        <td>2287</td>
+                        <td>2017-04-27 08:48:49</td>
+                        <td>5</td>
+                        <td>4</td>
+                        <td>Zutritt gestattet</td>
+                    </tr>
+                    <tr style="background:rgba(239,68,68,0.08);">
+                        <td>2340</td>
+                        <td class="hl-source" data-hl-group="zutritt.zeitstempel"><strong>2017-11-05 08:12:33</strong></td>
+                        <td>5</td>
+                        <td>1</td>
+                        <td>Zutritt gestattet</td>
+                    </tr>
+                    <tr style="background:rgba(239,68,68,0.08);">
+                        <td>2342</td>
+                        <td class="hl-source" data-hl-group="zutritt.zeitstempel"><strong>2017-11-05 09:45:17</strong></td>
+                        <td>15</td>
+                        <td>3</td>
+                        <td>Zutritt abgelehnt</td>
+                    </tr>
+                    <tr style="background:rgba(239,68,68,0.08);">
+                        <td>2344</td>
+                        <td class="hl-source" data-hl-group="zutritt.zeitstempel"><strong>2017-11-06 07:30:01</strong></td>
+                        <td>3</td>
+                        <td>2</td>
+                        <td>Zutritt gestattet</td>
+                    </tr>
+                    <tr style="background:rgba(239,68,68,0.08);">
+                        <td>2346</td>
+                        <td class="hl-source" data-hl-group="zutritt.zeitstempel"><strong>2017-11-06 14:22:48</strong></td>
+                        <td>12</td>
+                        <td>4</td>
+                        <td>Zutritt abgelehnt</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Data Model -->
+    <div>
+        <div style="font-weight:700; font-size:28px; margin-bottom:12px; color:var(--color-primary);">
+            Welche Daten werden benoetigt?
+        </div>
+        <div class="data-model" style="margin-bottom:16px;">
+            <div class="data-model-header">tblZutrittsversuche</div>
+            <div class="data-model-columns">
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">ZutrittsversuchID</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="zutritt.zeitstempel" style="background:rgba(239,68,68,0.12); border-left:3px solid var(--color-danger);">
+                    <span class="data-model-colname">Zeitstempel</span>
+                    <span class="data-model-coltype">TIMESTAMP</span>
+                </div>
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">tblChips_ChipsID</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">tblReader_ReaderID</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-colname">Ergebnis</span>
+                    <span class="data-model-coltype">VARCHAR(50)</span>
+                </div>
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-colname">DB_User</span>
+                    <span class="data-model-coltype">VARCHAR(50)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fragment fade-up" data-fragment-index="1" style="background:#EFF6FF; border-color:var(--color-primary);">
+            <div style="font-weight:700; color:var(--color-primary); font-size:28px; margin-bottom:8px;">
+                💡 Erkenntnis
+            </div>
+            <div style="font-size:28px;">
+                Wir brauchen <strong>alle Spalten</strong>
+                — nur Zeilen mit <strong>Zeitstempel &gt; '2017-11-01'</strong>.
+            </div>
+        </div>
+    </div>
+</div>

@@ -3,12 +3,11 @@ services:
     image: mariadb:11
     environment:
       MARIADB_ROOT_PASSWORD: root
-      MARIADB_DATABASE: handel
+      MARIADB_DATABASE: rfidv5
       MARIADB_USER: student
       MARIADB_PASSWORD: student
     volumes:
-      - ./db/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
-      - ./db/02-seed-data.sql:/docker-entrypoint-initdb.d/02-seed-data.sql
+      - ./db/rfidV5.sql:/docker-entrypoint-initdb.d/01-schema-and-data.sql
       - ./db/03-solutions.sql:/docker-entrypoint-initdb.d/03-solutions.sql
       - db-data:/var/lib/mysql
     healthcheck:
@@ -16,6 +15,8 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    ports:
+      - "3306:3306"
     networks:
       - app-net
 
@@ -26,7 +27,7 @@ services:
       DB_PORT: 3306
       DB_USER: student
       DB_PASSWORD: student
-      DB_NAME: handel
+      DB_NAME: rfidv5
     depends_on:
       db:
         condition: service_healthy
@@ -37,6 +38,8 @@ services:
     build: ./frontend
     ports:
       - "8088:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
     depends_on:
       - backend
     networks:

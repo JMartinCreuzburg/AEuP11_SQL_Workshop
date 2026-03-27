@@ -1,0 +1,92 @@
+<div class="section-header">
+    <div class="task-badge" style="margin-left:auto">Phase 1 — Anforderung</div>
+</div>
+
+<div class="story-box">
+    <span class="story-character">Herr Nettmann:</span>
+    <em>"Zeige mir eine <span class="story-task">Uebersicht aller Chips</span>
+    — aber nur die ChipsID und die Seriennummer."</em>
+</div>
+
+<div class="split-layout wide-left fragment fade-up" data-fragment-index="0" style="margin-top: 24px;">
+    <!-- Mock ERP Frontend -->
+    <div class="mock-erp">
+        <div class="mock-erp-titlebar">
+            <span class="mock-erp-dot red"></span>
+            <span class="mock-erp-dot yellow"></span>
+            <span class="mock-erp-dot green"></span>
+            <span class="mock-erp-title">Autohaus Nettmann — Zutrittskontrolle — Chipverwaltung</span>
+        </div>
+        <div class="mock-erp-content">
+            <div class="mock-erp-nav">
+                <span class="mock-erp-nav-item active">Chips</span>
+                <span class="mock-erp-nav-item">Benutzer</span>
+                <span class="mock-erp-nav-item">Reader</span>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th class="hl-source" data-hl-group="tblChips.ChipsID">ChipsID</th>
+                        <th class="hl-source" data-hl-group="tblChips.ChipSerienNr">ChipSerienNr</th>
+                        <th style="color:var(--color-text-light);">BenutzerID (FK)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="hl-source" data-hl-group="tblChips.ChipsID">2</td>
+                        <td class="hl-source" data-hl-group="tblChips.ChipSerienNr">01104A1CAAED</td>
+                        <td style="color:var(--color-text-light);">1</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-source" data-hl-group="tblChips.ChipsID">3</td>
+                        <td class="hl-source" data-hl-group="tblChips.ChipSerienNr">01104A6DBF89</td>
+                        <td style="color:var(--color-text-light);">2</td>
+                    </tr>
+                    <tr>
+                        <td class="hl-source" data-hl-group="tblChips.ChipsID">4</td>
+                        <td class="hl-source" data-hl-group="tblChips.ChipSerienNr">01104A3EE085</td>
+                        <td style="color:var(--color-text-light);">3</td>
+                    </tr>
+                    <tr style="color:var(--color-text-light); font-style:italic;">
+                        <td colspan="3" style="text-align:center; padding:12px;">... und 4 weitere Chips</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Data Model -->
+    <div>
+        <div style="font-weight:700; font-size:28px; margin-bottom:12px; color:var(--color-primary);">
+            Welche Daten werden benoetigt?
+        </div>
+        <div class="data-model" style="margin-bottom:16px;">
+            <div class="data-model-header">tblChips</div>
+            <div class="data-model-columns">
+                <div class="data-model-column hl-target" data-hl-group="tblChips.ChipsID">
+                    <span class="data-model-pk">PK</span>
+                    <span class="data-model-colname">ChipsID</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="tblChips.ChipSerienNr">
+                    <span class="data-model-colname">ChipSerienNr</span>
+                    <span class="data-model-coltype">VARCHAR(14)</span>
+                </div>
+                <div class="data-model-column" style="opacity:0.4;">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">tblBenutzer_BenutzerID</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fragment fade-up" data-fragment-index="1" style="background:#EFF6FF; border-color:var(--color-primary);">
+            <div style="font-weight:700; color:var(--color-primary); font-size:28px; margin-bottom:8px;">
+                Erkenntnis
+            </div>
+            <div style="font-size:28px;">
+                Wir brauchen nur <strong>bestimmte Spalten</strong> aus <code>tblChips</code>.
+            </div>
+        </div>
+    </div>
+</div>

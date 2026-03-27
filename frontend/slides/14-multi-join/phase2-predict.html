@@ -7,29 +7,29 @@
 <div style="max-width: 1200px; margin: 0 auto;">
     <div class="story-box fragment fade-up" data-fragment-index="0">
         <strong>Bevor du die SQL-Abfrage lernst:</strong> Ueberlege dir, wie das Ergebnis aussehen wird.
-        Was liefert die Datenbank zurueck, wenn du <em>Kundenname, Artikelbezeichnung und Menge</em> ueber vier Tabellen abfragst?
+        Was liefert die Datenbank zurueck, wenn du <em>Nachname, Bezeichnung, Zeitstempel und Ergebnis</em> ueber vier Tabellen abfragst?
     </div>
 
-    <div class="prediction-container fragment fade-up" data-fragment-index="1" data-prediction="12-multi-join">
+    <div class="prediction-container fragment fade-up" data-fragment-index="1" data-prediction="14-multi-join">
         <h3>🔮 Was erwartest du?</h3>
 
         <form class="prediction-form">
             <div class="prediction-field">
                 <label>Welche Spalten aus welchen Tabellen brauchst du?</label>
                 <input type="text" name="pred-columns"
-                       placeholder="z.B. firmenname aus kunden, bezeichnung aus artikel, ...">
+                       placeholder="z.B. Nachname, Bezeichnung, Zeitstempel, Ergebnis">
             </div>
 
             <div class="prediction-field">
                 <label>Wie viele Ergebniszeilen erwartest du?</label>
                 <input type="number" name="pred-rows"
-                       placeholder="z.B. 22" min="0" max="1000">
+                       placeholder="z.B. 84" min="0" max="1000">
             </div>
 
             <div class="prediction-field">
                 <label>Beschreibe in eigenen Worten, was die Abfrage tun wird:</label>
                 <textarea name="pred-description"
-                          placeholder="z.B. Die Abfrage verbindet vier Tabellen ueber ihre Fremdschluessel, um Kundenname, Artikelbezeichnung und Menge zusammenzufuehren..."></textarea>
+                          placeholder="z.B. Die Abfrage verbindet vier Tabellen ueber ihre Fremdschluessel, um Benutzername, Reader-Bezeichnung, Zeitstempel und Ergebnis zusammenzufuehren..."></textarea>
             </div>
 
             <button type="button" class="btn btn-primary btn-predict" style="background:linear-gradient(135deg, var(--color-warning), #B45309);">

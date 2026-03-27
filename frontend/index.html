@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SQL lernen — Azubi im Handel</title>
+    <title>SQL lernen — RFID-Zutrittskontrolle</title>
 
     <!-- Reveal.js -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
@@ -30,7 +30,7 @@
         <div class="slides">
             <!-- Title -->
             <section>
-                <section data-external-replace="slides/00-title/index.html"></section>
+                <section data-background-image="images/Autohaus_Nettmann_Title.png" data-background-opacity="0.15" data-background-size="cover" data-external-replace="slides/00-title/index.html"></section>
             </section>
 
             <!-- Handlungssituation -->
@@ -38,42 +38,48 @@
                 <section data-external-replace="slides/01-handlungssituation/index.html"></section>
             </section>
 
+             <!-- Logisches Modell -->
+            <section>
+                <section data-align="top" data-external-replace="slides/02-logisches-modell/logisches_modell.html"></section>
+                <section data-align="top" data-external-replace="slides/02-logisches-modell/tabelle_zutrittsversuche.html"></section>
+            </section>
+
             <!-- SQL Topic 1: SELECT * FROM -->
             <section>
-                <section data-external-replace="slides/02-select-all/phase1-frontend.html"></section>
-                <section data-external-replace="slides/02-select-all/phase2-predict.html"></section>
-                <section data-external-replace="slides/02-select-all/phase3-syntax.html"></section>
-                <section data-external-replace="slides/02-select-all/phase4-console.html"></section>
+                <section data-align="top" data-external-replace="slides/03-select-all/phase1-frontend.html"></section>
+                <!-- <section data-external-replace="slides/02-select-all/phase2-predict.html"></section> -->
+                <section data-align="top" data-external-replace="slides/03-select-all/phase3-syntax.html"></section>
+                <section data-align="top" data-align="top" data-external-replace="slides/03-select-all/phase4-console.html"></section>
             </section>
 
             <!-- SQL Topic 2: SELECT bestimmte Spalten -->
             <section>
-                <section data-external-replace="slides/03-select-columns/phase1-frontend.html"></section>
-                <section data-external-replace="slides/03-select-columns/phase2-predict.html"></section>
-                <section data-external-replace="slides/03-select-columns/phase3-syntax.html"></section>
-                <section data-external-replace="slides/03-select-columns/phase4-console.html"></section>
+                <section data-external-replace="slides/04-select-columns/phase1-frontend.html"></section>
+                <!-- <section data-external-replace="slides/03-select-columns/phase2-predict.html"></section> -->
+                <section data-external-replace="slides/04-select-columns/phase3-syntax.html"></section>
+                <section data-external-replace="slides/04-select-columns/phase4-console.html"></section>
             </section>
 
             <!-- SQL Topic 3: WHERE einfache Bedingung -->
             <section>
-                <section data-external-replace="slides/04-where-basic/phase1-frontend.html"></section>
-                <section data-external-replace="slides/04-where-basic/phase2-predict.html"></section>
-                <section data-external-replace="slides/04-where-basic/phase3-syntax.html"></section>
-                <section data-external-replace="slides/04-where-basic/phase4-console.html"></section>
+                <section data-external-replace="slides/05-where-basic/phase1-frontend.html"></section>
+                <!-- <section data-external-replace="slides/04-where-basic/phase2-predict.html"></section> -->
+                <section data-external-replace="slides/05-where-basic/phase3-syntax.html"></section>
+                <section data-external-replace="slides/05-where-basic/phase4-console.html"></section>
             </section>
 
             <!-- SQL Topic 4: WHERE Vergleichsoperatoren -->
             <section>
-                <section data-external-replace="slides/05-where-operators/phase1-frontend.html"></section>
-                <section data-external-replace="slides/05-where-operators/phase2-predict.html"></section>
-                <section data-external-replace="slides/05-where-operators/phase3-syntax.html"></section>
-                <section data-external-replace="slides/05-where-operators/phase4-console.html"></section>
+                <section data-external-replace="slides/16-where-operators/phase1-frontend.html"></section>
+                <!-- <section data-external-replace="slides/16-where-operators/phase2-predict.html"></section> -->
+                <section data-external-replace="slides/16-where-operators/phase3-syntax.html"></section>
+                <section data-external-replace="slides/16-where-operators/phase4-console.html"></section>
             </section>
 
             <!-- SQL Topic 5: WHERE mit AND / OR -->
             <section>
                 <section data-external-replace="slides/06-where-and-or/phase1-frontend.html"></section>
-                <section data-external-replace="slides/06-where-and-or/phase2-predict.html"></section>
+                <!-- <section data-external-replace="slides/06-where-and-or/phase2-predict.html"></section> -->
                 <section data-external-replace="slides/06-where-and-or/phase3-syntax.html"></section>
                 <section data-external-replace="slides/06-where-and-or/phase4-console.html"></section>
             </section>
@@ -81,7 +87,7 @@
             <!-- SQL Topic 6: ORDER BY -->
             <section>
                 <section data-external-replace="slides/07-order-by/phase1-frontend.html"></section>
-                <section data-external-replace="slides/07-order-by/phase2-predict.html"></section>
+                <!-- <section data-external-replace="slides/07-order-by/phase2-predict.html"></section> -->
                 <section data-external-replace="slides/07-order-by/phase3-syntax.html"></section>
                 <section data-external-replace="slides/07-order-by/phase4-console.html"></section>
             </section>
@@ -89,7 +95,7 @@
             <!-- SQL Topic 7: LIKE Textsuche -->
             <section>
                 <section data-external-replace="slides/08-like/phase1-frontend.html"></section>
-                <section data-external-replace="slides/08-like/phase2-predict.html"></section>
+                <!-- <section data-external-replace="slides/08-like/phase2-predict.html"></section> -->
                 <section data-external-replace="slides/08-like/phase3-syntax.html"></section>
                 <section data-external-replace="slides/08-like/phase4-console.html"></section>
             </section>
@@ -97,7 +103,7 @@
             <!-- SQL Topic 8: Aggregatfunktionen -->
             <section>
                 <section data-external-replace="slides/09-aggregate/phase1-frontend.html"></section>
-                <section data-external-replace="slides/09-aggregate/phase2-predict.html"></section>
+                <!-- <section data-external-replace="slides/09-aggregate/phase2-predict.html"></section> -->
                 <section data-external-replace="slides/09-aggregate/phase3-syntax.html"></section>
                 <section data-external-replace="slides/09-aggregate/phase4-console.html"></section>
             </section>
@@ -105,7 +111,7 @@
             <!-- SQL Topic 9: GROUP BY -->
             <section>
                 <section data-external-replace="slides/10-group-by/phase1-frontend.html"></section>
-                <section data-external-replace="slides/10-group-by/phase2-predict.html"></section>
+                <!-- <section data-external-replace="slides/10-group-by/phase2-predict.html"></section> -->
                 <section data-external-replace="slides/10-group-by/phase3-syntax.html"></section>
                 <section data-external-replace="slides/10-group-by/phase4-console.html"></section>
             </section>
@@ -113,7 +119,7 @@
             <!-- SQL Topic 10: HAVING -->
             <section>
                 <section data-external-replace="slides/11-having/phase1-frontend.html"></section>
-                <section data-external-replace="slides/11-having/phase2-predict.html"></section>
+                <!-- <section data-external-replace="slides/11-having/phase2-predict.html"></section> -->
                 <section data-external-replace="slides/11-having/phase3-syntax.html"></section>
                 <section data-external-replace="slides/11-having/phase4-console.html"></section>
             </section>
@@ -121,7 +127,7 @@
             <!-- SQL Topic 11: Unterabfragen (Subselect) -->
             <section>
                 <section data-external-replace="slides/12-subselect/phase1-frontend.html"></section>
-                <section data-external-replace="slides/12-subselect/phase2-predict.html"></section>
+                <!-- <section data-external-replace="slides/12-subselect/phase2-predict.html"></section> -->
                 <section data-external-replace="slides/12-subselect/phase3-syntax.html"></section>
                 <section data-external-replace="slides/12-subselect/phase4-console.html"></section>
             </section>
@@ -129,7 +135,7 @@
             <!-- SQL Topic 12: INNER JOIN -->
             <section>
                 <section data-external-replace="slides/13-inner-join/phase1-frontend.html"></section>
-                <section data-external-replace="slides/13-inner-join/phase2-predict.html"></section>
+                <!-- <section data-external-replace="slides/13-inner-join/phase2-predict.html"></section> -->
                 <section data-external-replace="slides/13-inner-join/phase3-syntax.html"></section>
                 <section data-external-replace="slides/13-inner-join/phase4-console.html"></section>
             </section>
@@ -137,7 +143,7 @@
             <!-- SQL Topic 13: JOIN ueber mehrere Tabellen -->
             <section>
                 <section data-external-replace="slides/14-multi-join/phase1-frontend.html"></section>
-                <section data-external-replace="slides/14-multi-join/phase2-predict.html"></section>
+                <!-- <section data-external-replace="slides/14-multi-join/phase2-predict.html"></section> -->
                 <section data-external-replace="slides/14-multi-join/phase3-syntax.html"></section>
                 <section data-external-replace="slides/14-multi-join/phase4-console.html"></section>
             </section>
@@ -145,7 +151,7 @@
             <!-- SQL Topic 14: Abschlussprojekt -->
             <section>
                 <section data-external-replace="slides/15-abschlussprojekt/phase1-frontend.html"></section>
-                <section data-external-replace="slides/15-abschlussprojekt/phase2-predict.html"></section>
+                <!-- <section data-external-replace="slides/15-abschlussprojekt/phase2-predict.html"></section> -->
                 <section data-external-replace="slides/15-abschlussprojekt/phase4-console.html"></section>
             </section>
         </div>

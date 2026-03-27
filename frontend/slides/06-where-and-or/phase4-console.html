@@ -4,10 +4,15 @@
     <div class="task-badge" style="margin-left:auto">Phase 4 — Ausprobieren</div>
 </div>
 
-<div class="story-box" style="margin-bottom: 20px;">
-    <strong>Deine Aufgabe:</strong> Schreibe eine SQL-Abfrage, die <span class="story-task">alle Elektronik-Artikel unter 200 Euro</span>
+<!--<div class="story-box" style="margin-bottom: 20px;">
+    <strong>Deine Aufgabe:</strong> Schreibe eine SQL-Abfrage, die <span class="story-task">alle abgelehnten Zutritte (Ergebnis = 'Zutritt abgelehnt') am Eingang Lager (Reader 1) ODER Eingang Werkstatt (Reader 2)</span>
     aus der Datenbank liest. Nutze dazu die Syntax, die du gerade gelernt hast.
     <span style="color:var(--color-text-light);">(Tipp: Strg+Enter zum Ausfuehren)</span>
+</div>-->
+<div class="story-box" style="margin-bottom: 20px;">
+    <span class="story-character">Herr Nettmann:</span>
+    <em>"Der Mitarbeiter Tabor (Chip 5) soll nur Zugang zum <span class="story-task">Buero/Verkauf (Reader 4)</span> haben.
+    Zeige mir alle seine Versuche an diesem Reader."</em>
 </div>
 
 <div style="display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: start;">
@@ -15,11 +20,11 @@
     <div class="console-container" data-sql-console data-task-id="06-where-and-or">
         <div class="console-header">
             <span class="console-header-icon">⌨️</span>
-            <span>SQL-Konsole — Datenbank: handel</span>
+            <span>SQL-Konsole — Datenbank: rfidv5</span>
         </div>
 
         <div class="console-editor-wrap">
-            <textarea>-- Schreibe hier deine SQL-Abfrage
+            <textarea>
 SELECT </textarea>
         </div>
 
@@ -43,129 +48,87 @@ SELECT </textarea>
     </div>
 
     <!-- Datenmodell-Referenz -->
-    <div style="display:flex; flex-direction:column; gap:12px;">
+    <!--<div style="display:flex; flex-direction:column; gap:12px;">
         <div class="data-model" style="font-size:22px;">
-            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">artikel</div>
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblBenutzer</div>
             <div class="data-model-columns" style="padding:4px 0;">
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
                     <span class="data-model-pk" style="font-size:20px;">PK</span>
-                    <span class="data-model-colname">artikel_id</span>
+                    <span class="data-model-colname">BenutzerID</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">bezeichnung</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">kategorie</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">einkaufspreis</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">verkaufspreis</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">lagerbestand</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-fk" style="font-size:20px;">FK</span>
-                    <span class="data-model-colname">lieferant_id</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">erstellt_am</span>
+                    <span class="data-model-colname">Nachname</span>
                 </div>
             </div>
         </div>
 
         <div class="data-model" style="font-size:22px;">
-            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">kunden</div>
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblChips</div>
             <div class="data-model-columns" style="padding:4px 0;">
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
                     <span class="data-model-pk" style="font-size:20px;">PK</span>
-                    <span class="data-model-colname">kunden_id</span>
+                    <span class="data-model-colname">ChipsID</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">firmenname</span>
+                    <span class="data-model-colname">ChipSerienNr</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">vorname</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">nachname</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">ort</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">email</span>
+                    <span class="data-model-fk" style="font-size:20px;">FK</span>
+                    <span class="data-model-colname">tblBenutzer_BenutzerID</span>
                 </div>
             </div>
         </div>
 
         <div class="data-model" style="font-size:22px;">
-            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">lieferanten</div>
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblReader</div>
             <div class="data-model-columns" style="padding:4px 0;">
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
                     <span class="data-model-pk" style="font-size:20px;">PK</span>
-                    <span class="data-model-colname">lieferant_id</span>
+                    <span class="data-model-colname">ReaderID</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">firmenname</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">kontaktperson</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">email</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">land</span>
+                    <span class="data-model-colname">Bezeichnung</span>
                 </div>
             </div>
         </div>
 
         <div class="data-model" style="font-size:22px;">
-            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">bestellungen</div>
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblBerechtigung</div>
             <div class="data-model-columns" style="padding:4px 0;">
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-pk" style="font-size:20px;">PK</span>
-                    <span class="data-model-colname">bestell_id</span>
+                    <span class="data-model-fk" style="font-size:20px;">FK</span>
+                    <span class="data-model-colname">tblChips_ChipsID</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
                     <span class="data-model-fk" style="font-size:20px;">FK</span>
-                    <span class="data-model-colname">kunden_id</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">bestelldatum</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">status</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">gesamtbetrag</span>
+                    <span class="data-model-colname">tblReader_ReaderID</span>
                 </div>
             </div>
-        </div>
+        </div>-->
 
         <div class="data-model" style="font-size:22px;">
-            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">bestellpositionen</div>
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblZutrittsversuche</div>
             <div class="data-model-columns" style="padding:4px 0;">
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
                     <span class="data-model-pk" style="font-size:20px;">PK</span>
-                    <span class="data-model-colname">position_id</span>
+                    <span class="data-model-colname">ZutrittsversuchID</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">Zeitstempel</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
                     <span class="data-model-fk" style="font-size:20px;">FK</span>
-                    <span class="data-model-colname">bestell_id</span>
+                    <span class="data-model-colname">tblChips_ChipsID</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
                     <span class="data-model-fk" style="font-size:20px;">FK</span>
-                    <span class="data-model-colname">artikel_id</span>
+                    <span class="data-model-colname">tblReader_ReaderID</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">menge</span>
+                    <span class="data-model-colname">Ergebnis</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">einzelpreis</span>
+                    <span class="data-model-colname">DB_User</span>
                 </div>
             </div>
         </div>

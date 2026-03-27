@@ -1,0 +1,138 @@
+<div class="section-header">
+    <div class="section-icon">⌨️</div>
+    <h2>Aufgabe 1: Jetzt bist du dran!</h2>
+    <div class="task-badge" style="margin-left:auto">Phase 4 — Ausprobieren</div>
+</div>
+
+<!--<div class="story-box" style="margin-bottom: 20px;">
+    <strong>Deine Aufgabe:</strong> Wende das Gelernte an! Schreibe eine SQL-Abfrage, die <span class="story-task">alle Reader mit allen Informationen</span>
+    aus der Datenbank liest.
+    <span style="color:var(--color-text-light);">(Tipp: Strg+Enter zum Ausfuehren)</span>
+</div>-->
+
+<div class="story-box " style="margin-bottom: 20px;">
+    <span class="story-character">Herr Nettmann:</span>
+    <em>"Erstelle mir bitte eine <span class="story-task">vollstaendige Liste aller Benutzer</span>
+    aus unserem System — mit allen verfuegbaren Informationen."</em>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: start;">
+
+    <div class="console-container" data-sql-console data-task-id="03-select-all">
+        <div class="console-header">
+            <span class="console-header-icon">⌨️</span>
+            <span>SQL-Konsole — Datenbank: rfidv5</span>
+        </div>
+
+        <div class="console-editor-wrap">
+            <textarea>
+SELECT </textarea>
+        </div>
+
+        <div class="console-actions">
+            <button class="btn btn-primary btn-execute">
+                ▶ SQL ausfuehren
+            </button>
+            <button class="btn btn-secondary btn-solution" style="display:none">
+                Musterloesung vergleichen
+            </button>
+        </div>
+
+        <div class="console-result">
+            <div style="color: var(--color-text-light); font-size:28px;">
+                Schreibe dein SQL-Statement oben und klicke auf "SQL ausfuehren".
+            </div>
+        </div>
+
+        <div class="console-prediction"></div>
+        <div class="console-comparison" style="display:none"></div>
+    </div>
+
+    <!-- Datenmodell-Referenz -->
+    <!--<div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="data-model" style="font-size:22px; border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary);">
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblReader</div>
+            <div class="data-model-columns" style="padding:4px 0;">
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-pk" style="font-size:20px;">PK</span>
+                    <span class="data-model-colname">ReaderID</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">Bezeichnung</span>
+                </div>
+            </div>
+        </div>-->
+
+        <div class="data-model" style="font-size:22px;">
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblBenutzer</div>
+            <div class="data-model-columns" style="padding:4px 0;">
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-pk" style="font-size:20px;">PK</span>
+                    <span class="data-model-colname">BenutzerID</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">Nachname</span>
+                </div>
+            </div>
+        </div>
+
+        <!--<div class="data-model" style="font-size:22px;">
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblChips</div>
+            <div class="data-model-columns" style="padding:4px 0;">
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-pk" style="font-size:20px;">PK</span>
+                    <span class="data-model-colname">ChipsID</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">ChipSerienNr</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-fk" style="font-size:20px;">FK</span>
+                    <span class="data-model-colname">tblBenutzer_BenutzerID</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-model" style="font-size:22px;">
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblBerechtigung</div>
+            <div class="data-model-columns" style="padding:4px 0;">
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-fk" style="font-size:20px;">FK</span>
+                    <span class="data-model-colname">tblChips_ChipsID</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-fk" style="font-size:20px;">FK</span>
+                    <span class="data-model-colname">tblReader_ReaderID</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-model" style="font-size:22px;">
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblZutrittsversuche</div>
+            <div class="data-model-columns" style="padding:4px 0;">
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-pk" style="font-size:20px;">PK</span>
+                    <span class="data-model-colname">ZutrittsversuchID</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">Zeitstempel</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-fk" style="font-size:20px;">FK</span>
+                    <span class="data-model-colname">tblChips_ChipsID</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-fk" style="font-size:20px;">FK</span>
+                    <span class="data-model-colname">tblReader_ReaderID</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">Ergebnis</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">DB_User</span>
+                </div>
+            </div>
+        </div>-->
+    </div>
+
+</div>

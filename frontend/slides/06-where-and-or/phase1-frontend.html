@@ -1,96 +1,105 @@
 <div class="section-header">
     <div class="section-icon">🎯</div>
-    <h2>Aufgabe 5: Sonderaktion Elektronik</h2>
+    <h2>Aufgabe 5: Kombinierte Bedingungen</h2>
     <div class="task-badge" style="margin-left:auto">Phase 1 — Anforderung</div>
 </div>
 
-<div class="story-box fragment fade-up" data-fragment-index="0">
-    <span class="story-character">Herr Weber:</span>
-    <em>"Finde alle <span class="story-task">Elektronik-Artikel, die weniger als 200 Euro kosten</span>
-    — fuer unsere Sonderaktion."</em>
+<div class="story-box">
+    <span class="story-character">Herr Nettmann:</span>
+    <em>"Die Zutritte von Mitarbeiter Tabor (Chip 5) werden häufiger abgelehnt.
+    Zeige mir alle seine abgelehnten Versuche."</em>
 </div>
 
-<div class="split-layout wide-left fragment fade-up" data-fragment-index="1" style="margin-top: 24px;">
+<div class="split-layout wide-left fragment fade-up" data-fragment-index="0" style="margin-top: 24px;">
     <!-- Mock ERP Frontend -->
     <div class="mock-erp">
         <div class="mock-erp-titlebar">
             <span class="mock-erp-dot red"></span>
             <span class="mock-erp-dot yellow"></span>
             <span class="mock-erp-dot green"></span>
-            <span class="mock-erp-title">TechHandel ERP — Artikelverwaltung</span>
+            <span class="mock-erp-title">Autohaus Nettmann — Zutrittskontrolle — Zutrittsprotokoll</span>
         </div>
         <div class="mock-erp-content">
             <div class="mock-erp-nav">
-                <span class="mock-erp-nav-item active">Artikelliste</span>
-                <span class="mock-erp-nav-item">Sonderaktionen</span>
+                <span class="mock-erp-nav-item active">Zutrittsprotokoll</span>
+                <span class="mock-erp-nav-item">Berechtigungen</span>
                 <span class="mock-erp-nav-item">Export</span>
             </div>
             <table class="data-table">
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Bezeichnung</th>
-                        <th>Kategorie</th>
-                        <th>VK-Preis</th>
-                        <th>Bestand</th>
+                        <th>Zeitstempel</th>
+                        <th>ChipsID</th>
+                        <!--<th>ReaderID</th>--> <!-- IGNORE -->
+                        <th>Ergebnis</th>
+                        <th>DB_User</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr style="opacity:0.35;">
-                        <td>1</td>
-                        <td>Laptop ProBook 450</td>
-                        <td>Elektronik</td>
-                        <td>899,99 €</td>
-                        <td>25</td>
-                    </tr>
-                    <tr style="opacity:0.35;">
-                        <td>2</td>
-                        <td>Monitor UltraWide 34"</td>
-                        <td>Elektronik</td>
-                        <td>449,99 €</td>
-                        <td>18</td>
-                    </tr>
-                    <tr style="background:rgba(34,197,94,0.10); font-weight:600;">
-                        <td>3</td>
-                        <td>Tastatur MechPro</td>
-                        <td>Elektronik</td>
-                        <td>79,99 €</td>
-                        <td>50</td>
-                    </tr>
-                    <tr style="opacity:0.35;">
-                        <td>4</td>
-                        <td>Schreibtisch FlexDesk</td>
-                        <td>Moebel</td>
-                        <td>549,99 €</td>
+                        <td>2284</td>
+                        <td>2017-04-27 07:56:26</td>
                         <td>12</td>
-                    </tr>
-                    <tr style="opacity:0.35;">
-                        <td>5</td>
-                        <td>Buerostuhl ErgoSit</td>
-                        <td>Moebel</td>
-                        <td>459,99 €</td>
-                        <td>8</td>
-                    </tr>
-                    <tr style="opacity:0.35;">
-                        <td>6</td>
-                        <td>Druckerpapier A4 500Bl</td>
-                        <td>Buero</td>
-                        <td>4,99 €</td>
-                        <td>200</td>
-                    </tr>
-                    <tr style="opacity:0.35;">
-                        <td>7</td>
-                        <td>Kugelschreiber 10er-Pack</td>
-                        <td>Buero</td>
-                        <td>6,99 €</td>
-                        <td>150</td>
+                        <!-- <td>2</td> -->
+                        <td>Zutritt abgelehnt</td>
+                        <td>Import</td>
                     </tr>
                     <tr style="background:rgba(34,197,94,0.10); font-weight:600;">
-                        <td>8</td>
-                        <td>Webcam HD Pro</td>
-                        <td>Elektronik</td>
-                        <td>64,99 €</td>
-                        <td>35</td>
+                        <td>2285</td>
+                        <td>2017-04-27 07:56:32</td>
+                        <td>5</td>
+                        <!-- <td>3</td> -->
+                        <td>Zutritt abgelehnt</td>
+                        <td>Import</td>
+                    </tr>
+                    <tr style="opacity:0.35;">
+                        <td>2287</td>
+                        <td>2017-04-27 08:48:49</td>
+                        <td>5</td>
+                        <!-- <td>4</td> -->
+                        <td>Zutritt gestattet</td>
+                        <td>Import</td>
+                    </tr>
+                    <tr style="background:rgba(34,197,94,0.10); font-weight:600;">
+                        <td>2288</td>
+                        <td>2017-04-27 08:48:52</td>
+                        <td>5</td>
+                        <!-- <td>4</td> -->
+                        <td>Zutritt abgelehnt</td>
+                        <td>Import</td>
+                    </tr>
+                    <tr style="opacity:0.35;">
+                        <td>2291</td>
+                        <td>2017-04-27 09:42:56</td>
+                        <td>15</td>
+                        <!-- <td>2</td> -->
+                        <td>Zutritt abgelehnt</td>
+                        <td>Import</td>
+                    </tr>
+                    <tr style="opacity:0.35;">
+                        <td>2292</td>
+                        <td>2017-04-27 09:42:58</td>
+                        <td>12</td>
+                        <!-- <td>1</td> -->
+                        <td>Zutritt abgelehnt</td>
+                        <td>Import</td>
+                    </tr>
+                    <tr style="background:rgba(34,197,94,0.10); font-weight:600;">
+                        <td>2294</td>
+                        <td>2017-04-27 09:43:15</td>
+                        <td>5</td>
+                        <!-- <td>4</td> -->
+                        <td>Zutritt abgelehnt</td>
+                        <td>Import</td>
+                    </tr>
+                    <tr style="background:rgba(34,197,94,0.10); font-weight:600;">
+                        <td>2295</td>
+                        <td>2017-04-27 09:43:19</td>
+                        <td>5</td>
+                        <!-- <td>4</td> -->
+                        <td>Zutritt abgelehnt</td>
+                        <td>Import</td>
                     </tr>
                 </tbody>
             </table>
@@ -103,58 +112,46 @@
             Welche Daten werden benoetigt?
         </div>
         <div class="data-model" style="margin-bottom:16px;">
-            <div class="data-model-header">artikel</div>
+            <div class="data-model-header">tblZutrittsversuche</div>
             <div class="data-model-columns">
-                <div class="data-model-column hl-target" data-hl-group="artikel.artikel_id">
+                <div class="data-model-column hl-target" data-hl-group="zv.ZutrittsversuchID">
                     <span class="data-model-pk">PK</span>
-                    <span class="data-model-colname">artikel_id</span>
+                    <span class="data-model-colname">ZutrittsversuchID</span>
                     <span class="data-model-coltype">INT</span>
                 </div>
-                <div class="data-model-column hl-target" data-hl-group="artikel.bezeichnung">
-                    <span class="data-model-colname">bezeichnung</span>
-                    <span class="data-model-coltype">VARCHAR(100)</span>
+                <div class="data-model-column hl-target" data-hl-group="zv.Zeitstempel">
+                    <span class="data-model-colname">Zeitstempel</span>
+                    <span class="data-model-coltype">TIMESTAMP</span>
                 </div>
-                <div class="data-model-column hl-target" data-hl-group="artikel.kategorie" style="border-left:3px solid var(--color-primary);">
-                    <span class="data-model-colname">kategorie</span>
-                    <span class="data-model-coltype">VARCHAR(50)</span>
-                </div>
-                <div class="data-model-column hl-target" data-hl-group="artikel.einkaufspreis">
-                    <span class="data-model-colname">einkaufspreis</span>
-                    <span class="data-model-coltype">DECIMAL(10,2)</span>
-                </div>
-                <div class="data-model-column hl-target" data-hl-group="artikel.verkaufspreis" style="border-left:3px solid var(--color-primary);">
-                    <span class="data-model-colname">verkaufspreis</span>
-                    <span class="data-model-coltype">DECIMAL(10,2)</span>
-                </div>
-                <div class="data-model-column hl-target" data-hl-group="artikel.lagerbestand">
-                    <span class="data-model-colname">lagerbestand</span>
-                    <span class="data-model-coltype">INT</span>
-                </div>
-                <div class="data-model-column hl-target" data-hl-group="artikel.lieferant_id">
+                <div class="data-model-column hl-target" data-hl-group="zv.tblChips_ChipsID" style="border-left:3px solid var(--color-primary);">
                     <span class="data-model-fk">FK</span>
-                    <span class="data-model-colname">lieferant_id</span>
+                    <span class="data-model-colname">tblChips_ChipsID</span>
                     <span class="data-model-coltype">INT</span>
                 </div>
-                <div class="data-model-column hl-target" data-hl-group="artikel.erstellt_am">
-                    <span class="data-model-colname">erstellt_am</span>
-                    <span class="data-model-coltype">DATE</span>
+                <!--<div class="data-model-column hl-target" data-hl-group="zv.tblReader_ReaderID" style="border-left:3px solid var(--color-primary);">
+                    <span class="data-model-fk">FK</span>
+                    <span class="data-model-colname">tblReader_ReaderID</span>
+                    <span class="data-model-coltype">INT</span>
+                </div>-->
+                <div class="data-model-column hl-target" data-hl-group="zv.Ergebnis">
+                    <span class="data-model-colname">Ergebnis</span>
+                    <span class="data-model-coltype">VARCHAR(45)</span>
+                </div>
+                <div class="data-model-column hl-target" data-hl-group="zv.DB_User">
+                    <span class="data-model-colname">DB_User</span>
+                    <span class="data-model-coltype">VARCHAR(45)</span>
                 </div>
             </div>
         </div>
 
-        <div class="card fragment fade-up" data-fragment-index="2" style="background:#EFF6FF; border-color:var(--color-primary);">
+        <div class="card fragment fade-up" data-fragment-index="1" style="background:#EFF6FF; border-color:var(--color-primary);">
             <div style="font-weight:700; color:var(--color-primary); font-size:28px; margin-bottom:8px;">
                 💡 Erkenntnis
             </div>
             <div style="font-size:28px;">
-                Wir brauchen <strong>zwei Bedingungen gleichzeitig</strong>:
-                <code>kategorie</code> = Elektronik <strong>UND</strong> <code>verkaufspreis</code> &lt; 200.
+                Wir brauchen <strong>zwei Bedingungen gleichzeitig</strong> — mit <strong>AND</strong>:
+                <code>tblChips_ChipsID</code> = 5 <strong>UND</strong> <code>Ergebnis</code> = 'Zutritt abgelehnt'.
             </div>
         </div>
     </div>
-</div>
-
-<div class="nav-hint fragment fade-up" data-fragment-index="3">
-    <span>Mache eine Vorhersage</span>
-    <span class="nav-hint-arrow">↓</span>
 </div>

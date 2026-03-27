@@ -1,5 +1,4 @@
 <div class="section-header">
-    <div class="section-icon">📖</div>
     <h2>SQL-Syntax: INNER JOIN</h2>
     <div class="task-badge" style="margin-left:auto">Phase 3 — Syntax</div>
 </div>
@@ -10,17 +9,17 @@
     <div class="card" style="text-align:center; padding: 48px; margin-bottom: 32px;">
         <div style="font-size: 52px; font-family: var(--font-code); line-height: 1.8; letter-spacing: 0.02em;">
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="6" style="font-size:52px;">SELECT</span>
-            <span class="fragment fade-in sql-column" data-fragment-index="7" style="font-size:52px;"> a.bezeichnung</span><span class="fragment fade-in sql-comma" data-fragment-index="7" style="font-size:52px;">,</span>
-            <span class="fragment fade-in sql-column" data-fragment-index="7" data-exec-step="select-cols" style="font-size:52px;"> l.firmenname</span>
+            <span class="fragment fade-in sql-column" data-fragment-index="7" style="font-size:52px;"> c.ChipSerienNr</span><span class="fragment fade-in sql-comma" data-fragment-index="7" style="font-size:52px;">,</span>
+            <span class="fragment fade-in sql-column" data-fragment-index="7" data-exec-step="select-cols" style="font-size:52px;"> b.Nachname</span>
             <br>
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="0" style="font-size:52px;">FROM</span>
-            <span class="fragment fly-in-right sql-table" data-fragment-index="1" data-exec-step="from" style="font-size:52px;"> artikel a</span>
+            <span class="fragment fly-in-right sql-table" data-fragment-index="1" data-exec-step="from" style="font-size:52px;"> tblChips c</span>
             <br>
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="2" style="font-size:52px;">INNER JOIN</span>
-            <span class="fragment fade-in sql-table" data-fragment-index="3" style="font-size:52px;"> lieferanten l</span>
+            <span class="fragment fade-in sql-table" data-fragment-index="3" style="font-size:52px;"> tblBenutzer b</span>
             <br>
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="4" style="font-size:52px;">ON</span>
-            <span class="fragment fade-in sql-value" data-fragment-index="5" data-exec-step="join" style="font-size:52px;"> a.lieferant_id = l.lieferant_id</span><span class="fragment fade-in sql-semicolon" data-fragment-index="8" data-exec-step="result" style="font-size:52px;">;</span>
+            <span class="fragment fade-in sql-value" data-fragment-index="5" data-exec-step="join" style="font-size:52px;"> c.tblBenutzer_BenutzerID = b.BenutzerID</span><span class="fragment fade-in sql-semicolon" data-fragment-index="8" data-exec-step="result" style="font-size:52px;">;</span>
         </div>
     </div>
 
@@ -51,11 +50,11 @@
         <div class="card fragment fade-up" data-fragment-index="1"
              style="border-top: 4px solid var(--color-warning);">
             <div style="font-family:var(--font-code); font-weight:700; color:var(--color-warning); font-size:36px; margin-bottom:12px;">
-                Alias: a, l
+                Alias: c, b
             </div>
             <div style="font-size:28px;">
-                <strong>Kurzbezeichnungen</strong> fuer Tabellen — <code>a</code> = artikel,
-                <code>l</code> = lieferanten. Wichtig bei mehreren Tabellen!
+                <strong>Kurzbezeichnungen</strong> fuer Tabellen — <code>c</code> = tblChips,
+                <code>b</code> = tblBenutzer. Wichtig bei mehreren Tabellen!
             </div>
         </div>
     </div>
@@ -64,94 +63,105 @@
     <div class="fragment fade-up" data-fragment-index="0" style="position: relative;">
         <!-- Step indicators above tables -->
         <div class="exec-step-label exec-step-label-from" style="display:none; margin-bottom: 8px; font-size: 24px; color: var(--color-table); font-weight: 700; text-align: center;">
-            Schritt 1: Tabelle artikel (a) gefunden — alle 8 Zeilen verfuegbar
+            Schritt 1: Tabelle tblChips (c) gefunden — alle 7 Zeilen verfuegbar
         </div>
         <div class="exec-step-label exec-step-label-join" style="display:none; margin-bottom: 8px; font-size: 24px; color: var(--color-primary); font-weight: 700; text-align: center;">
-            Schritt 2: INNER JOIN — lieferant_id verbindet beide Tabellen (alle 8 Zeilen haben einen Treffer)
+            Schritt 2: INNER JOIN — tblBenutzer_BenutzerID verbindet beide Tabellen (alle 7 Zeilen haben einen Treffer)
         </div>
         <div class="exec-step-label exec-step-label-select-cols" style="display:none; margin-bottom: 8px; font-size: 24px; color: var(--color-column, #3B82F6); font-weight: 700; text-align: center;">
-            Schritt 3: 2 Spalten ausgewaehlt (a.bezeichnung, l.firmenname)
+            Schritt 3: 2 Spalten ausgewaehlt (c.ChipSerienNr, b.Nachname)
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-            <!-- Table A: artikel (simplified) -->
+            <!-- Table A: tblChips (simplified) -->
             <div>
-                <div style="font-size: 20px; font-weight: 700; color: var(--color-table); margin-bottom: 6px; text-align: center;">artikel (a)</div>
+                <div style="font-size: 20px; font-weight: 700; color: var(--color-table); margin-bottom: 6px; text-align: center;">tblChips (c)</div>
                 <table class="data-table exec-demo-table" style="font-size: 20px;">
                     <thead>
                         <tr>
-                            <th data-exec-col style="font-size:20px; padding:6px 10px;">artikel_id</th>
-                            <th data-exec-col="selected" style="font-size:20px; padding:6px 10px;">bezeichnung</th>
-                            <th data-exec-col data-exec-join-col style="font-size:20px; padding:6px 10px;">lieferant_id</th>
+                            <th data-exec-col style="font-size:20px; padding:6px 10px;">ChipsID</th>
+                            <th data-exec-col="selected" style="font-size:20px; padding:6px 10px;">ChipSerienNr</th>
+                            <th data-exec-col data-exec-join-col style="font-size:20px; padding:6px 10px;">tblBenutzer_BenutzerID</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr data-exec-row class="exec-row-match">
-                            <td data-exec-cell style="font-size:20px; padding:5px 10px;">1</td>
-                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Laptop ProBook 450</td>
-                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">1</td>
-                        </tr>
-                        <tr data-exec-row class="exec-row-match">
                             <td data-exec-cell style="font-size:20px; padding:5px 10px;">2</td>
-                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Monitor UltraWide 34"</td>
+                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">01104A1CAAED</td>
                             <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">1</td>
                         </tr>
                         <tr data-exec-row class="exec-row-match">
                             <td data-exec-cell style="font-size:20px; padding:5px 10px;">3</td>
-                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Tastatur MechPro</td>
-                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">1</td>
+                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">01104A6DBF89</td>
+                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">2</td>
                         </tr>
                         <tr data-exec-row class="exec-row-match">
                             <td data-exec-cell style="font-size:20px; padding:5px 10px;">4</td>
-                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Schreibtisch FlexDesk</td>
+                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">01104A3EE085</td>
                             <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">3</td>
                         </tr>
                         <tr data-exec-row class="exec-row-match">
                             <td data-exec-cell style="font-size:20px; padding:5px 10px;">5</td>
-                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Buerostuhl ErgoSit</td>
-                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">3</td>
+                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">010FA0DF2657</td>
+                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">4</td>
                         </tr>
                         <tr data-exec-row class="exec-row-match">
-                            <td data-exec-cell style="font-size:20px; padding:5px 10px;">6</td>
-                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Druckerpapier A4 500Bl</td>
-                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">2</td>
+                            <td data-exec-cell style="font-size:20px; padding:5px 10px;">12</td>
+                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">01104A3EC4A1</td>
+                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">5</td>
                         </tr>
                         <tr data-exec-row class="exec-row-match">
-                            <td data-exec-cell style="font-size:20px; padding:5px 10px;">7</td>
-                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Kugelschreiber 10er-Pack</td>
-                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">2</td>
+                            <td data-exec-cell style="font-size:20px; padding:5px 10px;">14</td>
+                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">01104A41CBD1</td>
+                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">6</td>
                         </tr>
                         <tr data-exec-row class="exec-row-match">
-                            <td data-exec-cell style="font-size:20px; padding:5px 10px;">8</td>
-                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Webcam HD Pro</td>
-                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">1</td>
+                            <td data-exec-cell style="font-size:20px; padding:5px 10px;">15</td>
+                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">011049BF7790</td>
+                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">7</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
-            <!-- Table B: lieferanten -->
+            <!-- Table B: tblBenutzer -->
             <div>
-                <div style="font-size: 20px; font-weight: 700; color: var(--color-primary); margin-bottom: 6px; text-align: center;">lieferanten (l)</div>
+                <div style="font-size: 20px; font-weight: 700; color: var(--color-primary); margin-bottom: 6px; text-align: center;">tblBenutzer (b)</div>
                 <table class="data-table exec-demo-table exec-demo-table-b" style="font-size: 20px;">
                     <thead>
                         <tr>
-                            <th data-exec-col data-exec-join-col style="font-size:20px; padding:6px 10px;">lieferant_id</th>
-                            <th data-exec-col="selected" style="font-size:20px; padding:6px 10px;">firmenname</th>
+                            <th data-exec-col data-exec-join-col style="font-size:20px; padding:6px 10px;">BenutzerID</th>
+                            <th data-exec-col="selected" style="font-size:20px; padding:6px 10px;">Nachname</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr data-exec-row class="exec-row-match">
                             <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">1</td>
-                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">TechDistri GmbH</td>
+                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Nettmann</td>
                         </tr>
                         <tr data-exec-row class="exec-row-match">
                             <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">2</td>
-                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">BueroWelt AG</td>
+                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Schmidt</td>
                         </tr>
                         <tr data-exec-row class="exec-row-match">
                             <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">3</td>
-                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">MoebelPro KG</td>
+                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Aydin</td>
+                        </tr>
+                        <tr data-exec-row class="exec-row-match">
+                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">4</td>
+                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Tabor</td>
+                        </tr>
+                        <tr data-exec-row class="exec-row-match">
+                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">5</td>
+                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Maier</td>
+                        </tr>
+                        <tr data-exec-row class="exec-row-match">
+                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">6</td>
+                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Praktikant</td>
+                        </tr>
+                        <tr data-exec-row class="exec-row-match">
+                            <td data-exec-cell data-exec-join-col style="font-size:20px; padding:5px 10px;">7</td>
+                            <td data-exec-cell="selected" style="font-size:20px; padding:5px 10px;">Gast</td>
                         </tr>
                     </tbody>
                 </table>
@@ -160,7 +170,7 @@
 
         <!-- Result summary -->
         <div class="exec-result-summary" style="display:none; margin-top: 12px; padding: 14px 20px; background: var(--color-success-light); border: 2px solid var(--color-success); border-radius: var(--radius-sm); font-size: 24px; color: #065F46;">
-            <strong>Ergebnis:</strong> 8 Zeilen × 2 Spalten — jeder Artikel mit seinem Lieferanten.
+            <strong>Ergebnis:</strong> 7 Zeilen × 2 Spalten — jeder Chip mit seinem Benutzer.
         </div>
     </div>
 

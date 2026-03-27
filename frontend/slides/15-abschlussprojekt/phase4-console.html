@@ -1,11 +1,10 @@
 <div class="section-header">
-    <div class="section-icon">⌨️</div>
-    <h2>Aufgabe 14: Abschlussprojekt — Jetzt bist du dran!</h2>
+    <h2>Aufgabe 14: Sicherheitsbericht — Jetzt bist du dran!</h2>
     <div class="task-badge" style="margin-left:auto">Phase 4 — Ausprobieren</div>
 </div>
 
 <div class="story-box" style="margin-bottom: 20px;">
-    <strong>Deine Aufgabe:</strong> Loesche alle drei Teilaufgaben fuer den <span class="story-task">Monatsbericht</span>.
+    <strong>Deine Aufgabe:</strong> Loese alle drei Teilaufgaben fuer den <span class="story-task">Sicherheitsbericht</span>.
     Nutze alles, was du gelernt hast — es gibt diesmal keine Syntaxhilfe!
     <span style="color:var(--color-text-light);">(Tipp: Strg+Enter zum Ausfuehren)</span>
 </div>
@@ -15,17 +14,19 @@
     <!-- Left Column: 3 Console Containers -->
     <div style="display:flex; flex-direction:column; gap:24px;">
 
-        <!-- Console A: Umsatz pro Kunde -->
-        <div class="console-container" data-sql-console data-task-id="13a-umsatz-pro-kunde">
+        <!-- Console A: Zutritte pro Benutzer -->
+        <div class="console-container" data-sql-console data-task-id="15a-zutritte-pro-benutzer">
             <div class="console-header">
                 <span class="console-header-icon">⌨️</span>
-                <span>Teilaufgabe A: Umsatz pro Kunde</span>
+                <span>SQL-Konsole — Datenbank: rfidv5 — Teilaufgabe A: Zutritte pro Benutzer</span>
             </div>
 
             <div class="console-editor-wrap">
-                <textarea>-- Teilaufgabe A: Umsatz pro Kunde
--- Welcher Kunde hat insgesamt wie viel bestellt?
--- Gesucht: Firmenname und Gesamtumsatz
+                <textarea>-- Teilaufgabe A: Zutritte pro Benutzer
+-- Welcher Benutzer hat wie viele Zutrittsversuche insgesamt?
+-- Gesucht: Nachname und Anzahl, sortiert nach Anzahl (absteigend)
+-- Tipp: JOIN tblZutrittsversuche, tblChips und tblBenutzer
+-- Dann GROUP BY und ORDER BY
 SELECT </textarea>
             </div>
 
@@ -48,17 +49,19 @@ SELECT </textarea>
             <div class="console-comparison" style="display:none"></div>
         </div>
 
-        <!-- Console B: Meistverkaufter Artikel -->
-        <div class="console-container" data-sql-console data-task-id="13b-meistverkauft">
+        <!-- Console B: Meistgenutzter Reader -->
+        <div class="console-container" data-sql-console data-task-id="15b-meistgenutzter-reader">
             <div class="console-header">
                 <span class="console-header-icon">⌨️</span>
-                <span>Teilaufgabe B: Meistverkaufter Artikel</span>
+                <span>SQL-Konsole — Datenbank: rfidv5 — Teilaufgabe B: Meistgenutzter Reader</span>
             </div>
 
             <div class="console-editor-wrap">
-                <textarea>-- Teilaufgabe B: Meistverkaufter Artikel
--- Welcher Artikel wurde am haeufigsten bestellt?
--- Gesucht: Bezeichnung und Gesamtmenge
+                <textarea>-- Teilaufgabe B: Meistgenutzter Reader
+-- Welcher Reader wurde am haeufigsten genutzt?
+-- Gesucht: Bezeichnung und Anzahl, sortiert nach Anzahl (absteigend)
+-- Tipp: JOIN tblZutrittsversuche und tblReader
+-- Dann GROUP BY und ORDER BY
 SELECT </textarea>
             </div>
 
@@ -81,17 +84,19 @@ SELECT </textarea>
             <div class="console-comparison" style="display:none"></div>
         </div>
 
-        <!-- Console C: Offene Bestellungen -->
-        <div class="console-container" data-sql-console data-task-id="13c-offene-bestellungen">
+        <!-- Console C: Abgelehnte Zutritte mit Details -->
+        <div class="console-container" data-sql-console data-task-id="15c-abgelehnte-zutritte">
             <div class="console-header">
                 <span class="console-header-icon">⌨️</span>
-                <span>Teilaufgabe C: Offene Bestellungen</span>
+                <span>SQL-Konsole — Datenbank: rfidv5 — Teilaufgabe C: Abgelehnte Zutritte</span>
             </div>
 
             <div class="console-editor-wrap">
-                <textarea>-- Teilaufgabe C: Offene Bestellungen
--- Welche Bestellungen sind noch offen?
--- Gesucht: Kundenname, Bestelldatum, Betrag
+                <textarea>-- Teilaufgabe C: Abgelehnte Zutritte mit Details
+-- Welche Zutritte wurden abgelehnt?
+-- Gesucht: Nachname, Bezeichnung, Zeitstempel
+-- Tipp: Multi-JOIN ueber 4 Tabellen
+-- WHERE fuer Ergebnis = 'Zutritt abgelehnt'
 SELECT </textarea>
             </div>
 
@@ -119,123 +124,81 @@ SELECT </textarea>
     <!-- Datenmodell-Referenz -->
     <div style="display:flex; flex-direction:column; gap:12px;">
         <div class="data-model" style="font-size:22px;">
-            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">artikel</div>
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblBenutzer</div>
             <div class="data-model-columns" style="padding:4px 0;">
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
                     <span class="data-model-pk" style="font-size:20px;">PK</span>
-                    <span class="data-model-colname">artikel_id</span>
+                    <span class="data-model-colname">BenutzerID</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">bezeichnung</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">kategorie</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">einkaufspreis</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">verkaufspreis</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">lagerbestand</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-fk" style="font-size:20px;">FK</span>
-                    <span class="data-model-colname">lieferant_id</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">erstellt_am</span>
+                    <span class="data-model-colname">Nachname</span>
                 </div>
             </div>
         </div>
         <div class="data-model" style="font-size:22px;">
-            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">kunden</div>
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblChips</div>
             <div class="data-model-columns" style="padding:4px 0;">
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
                     <span class="data-model-pk" style="font-size:20px;">PK</span>
-                    <span class="data-model-colname">kunden_id</span>
+                    <span class="data-model-colname">ChipsID</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">firmenname</span>
+                    <span class="data-model-colname">ChipSerienNr</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">vorname</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">nachname</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">ort</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">email</span>
+                    <span class="data-model-fk" style="font-size:20px;">FK</span>
+                    <span class="data-model-colname">tblBenutzer_BenutzerID</span>
                 </div>
             </div>
         </div>
         <div class="data-model" style="font-size:22px;">
-            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">lieferanten</div>
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblReader</div>
             <div class="data-model-columns" style="padding:4px 0;">
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
                     <span class="data-model-pk" style="font-size:20px;">PK</span>
-                    <span class="data-model-colname">lieferant_id</span>
+                    <span class="data-model-colname">ReaderID</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">firmenname</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">kontaktperson</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">email</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">land</span>
+                    <span class="data-model-colname">Bezeichnung</span>
                 </div>
             </div>
         </div>
         <div class="data-model" style="font-size:22px;">
-            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">bestellungen</div>
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblBerechtigung</div>
             <div class="data-model-columns" style="padding:4px 0;">
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-pk" style="font-size:20px;">PK</span>
-                    <span class="data-model-colname">bestell_id</span>
+                    <span class="data-model-fk" style="font-size:20px;">FK</span>
+                    <span class="data-model-colname">tblChips_ChipsID</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
                     <span class="data-model-fk" style="font-size:20px;">FK</span>
-                    <span class="data-model-colname">kunden_id</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">bestelldatum</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">status</span>
-                </div>
-                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">gesamtbetrag</span>
+                    <span class="data-model-colname">tblReader_ReaderID</span>
                 </div>
             </div>
         </div>
         <div class="data-model" style="font-size:22px;">
-            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">bestellpositionen</div>
+            <div class="data-model-header" style="font-size:22px; padding:10px 14px;">tblZutrittsversuche</div>
             <div class="data-model-columns" style="padding:4px 0;">
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
                     <span class="data-model-pk" style="font-size:20px;">PK</span>
-                    <span class="data-model-colname">position_id</span>
+                    <span class="data-model-colname">ZutrittsversuchID</span>
+                </div>
+                <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
+                    <span class="data-model-colname">Zeitstempel</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
                     <span class="data-model-fk" style="font-size:20px;">FK</span>
-                    <span class="data-model-colname">bestell_id</span>
+                    <span class="data-model-colname">tblChips_ChipsID</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
                     <span class="data-model-fk" style="font-size:20px;">FK</span>
-                    <span class="data-model-colname">artikel_id</span>
+                    <span class="data-model-colname">tblReader_ReaderID</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">menge</span>
+                    <span class="data-model-colname">Ergebnis</span>
                 </div>
                 <div class="data-model-column" style="padding:4px 14px; font-size:20px;">
-                    <span class="data-model-colname">einzelpreis</span>
+                    <span class="data-model-colname">DB_User</span>
                 </div>
             </div>
         </div>

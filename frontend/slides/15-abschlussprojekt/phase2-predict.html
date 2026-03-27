@@ -11,27 +11,27 @@
     </div>
 
     <!-- Prediction A -->
-    <div class="prediction-container fragment fade-up" data-fragment-index="1" data-prediction="13a-umsatz-pro-kunde"
+    <div class="prediction-container fragment fade-up" data-fragment-index="1" data-prediction="15a-zutritte-pro-benutzer"
          style="margin-bottom: 20px;">
-        <h3>🔮 Teilaufgabe A: Umsatz pro Kunde</h3>
+        <h3>🔮 Teilaufgabe A: Zutritte pro Benutzer</h3>
 
         <form class="prediction-form">
             <div class="prediction-field">
-                <label>Welche SQL-Konzepte brauchst du? (z.B. JOIN, GROUP BY, SUM, ...)</label>
+                <label>Welche SQL-Konzepte brauchst du? (z.B. JOIN, GROUP BY, COUNT, ...)</label>
                 <input type="text" name="pred-columns"
-                       placeholder="z.B. JOIN, GROUP BY, SUM, ORDER BY">
+                       placeholder="z.B. JOIN, GROUP BY, COUNT, ORDER BY">
             </div>
 
             <div class="prediction-field">
                 <label>Wie viele Ergebniszeilen erwartest du?</label>
                 <input type="number" name="pred-rows"
-                       placeholder="z.B. 6" min="0" max="1000">
+                       placeholder="z.B. 7" min="0" max="1000">
             </div>
 
             <div class="prediction-field">
                 <label>Beschreibe deinen Loesungsansatz:</label>
                 <textarea name="pred-description"
-                          placeholder="z.B. Ich verknuepfe kunden mit bestellungen ueber kunden_id, gruppiere nach Firmenname und summiere den Gesamtbetrag..."></textarea>
+                          placeholder="z.B. Ich verknuepfe tblZutrittsversuche mit tblChips und tblBenutzer, gruppiere nach Nachname und zaehle die Zutrittsversuche..."></textarea>
             </div>
 
             <button type="button" class="btn btn-primary btn-predict" style="background:linear-gradient(135deg, var(--color-warning), #B45309);">
@@ -43,27 +43,27 @@
     </div>
 
     <!-- Prediction B -->
-    <div class="prediction-container fragment fade-up" data-fragment-index="2" data-prediction="13b-meistverkauft"
+    <div class="prediction-container fragment fade-up" data-fragment-index="2" data-prediction="15b-meistgenutzter-reader"
          style="margin-bottom: 20px;">
-        <h3>🔮 Teilaufgabe B: Meistverkaufter Artikel</h3>
+        <h3>🔮 Teilaufgabe B: Meistgenutzter Reader</h3>
 
         <form class="prediction-form">
             <div class="prediction-field">
                 <label>Welche SQL-Konzepte brauchst du?</label>
                 <input type="text" name="pred-columns"
-                       placeholder="z.B. JOIN, GROUP BY, SUM, ORDER BY">
+                       placeholder="z.B. JOIN, GROUP BY, COUNT, ORDER BY">
             </div>
 
             <div class="prediction-field">
                 <label>Wie viele Ergebniszeilen erwartest du?</label>
                 <input type="number" name="pred-rows"
-                       placeholder="z.B. 8" min="0" max="1000">
+                       placeholder="z.B. 4" min="0" max="1000">
             </div>
 
             <div class="prediction-field">
                 <label>Beschreibe deinen Loesungsansatz:</label>
                 <textarea name="pred-description"
-                          placeholder="z.B. Ich verknuepfe artikel mit bestellpositionen und summiere die Menge pro Artikel..."></textarea>
+                          placeholder="z.B. Ich verknuepfe tblZutrittsversuche mit tblReader und zaehle die Nutzung pro Reader..."></textarea>
             </div>
 
             <button type="button" class="btn btn-primary btn-predict" style="background:linear-gradient(135deg, var(--color-warning), #B45309);">
@@ -75,26 +75,26 @@
     </div>
 
     <!-- Prediction C -->
-    <div class="prediction-container fragment fade-up" data-fragment-index="3" data-prediction="13c-offene-bestellungen">
-        <h3>🔮 Teilaufgabe C: Offene Bestellungen</h3>
+    <div class="prediction-container fragment fade-up" data-fragment-index="3" data-prediction="15c-abgelehnte-zutritte">
+        <h3>🔮 Teilaufgabe C: Abgelehnte Zutritte mit Details</h3>
 
         <form class="prediction-form">
             <div class="prediction-field">
                 <label>Welche SQL-Konzepte brauchst du?</label>
                 <input type="text" name="pred-columns"
-                       placeholder="z.B. JOIN, WHERE">
+                       placeholder="z.B. Multi-JOIN, WHERE">
             </div>
 
             <div class="prediction-field">
                 <label>Wie viele Ergebniszeilen erwartest du?</label>
                 <input type="number" name="pred-rows"
-                       placeholder="z.B. 3" min="0" max="1000">
+                       placeholder="z.B. 10" min="0" max="1000">
             </div>
 
             <div class="prediction-field">
                 <label>Beschreibe deinen Loesungsansatz:</label>
                 <textarea name="pred-description"
-                          placeholder="z.B. Ich verknuepfe kunden mit bestellungen und filtere nach status = 'offen'..."></textarea>
+                          placeholder="z.B. Ich verknuepfe tblZutrittsversuche mit tblChips, tblBenutzer und tblReader und filtere nach Ergebnis = 'Zutritt abgelehnt'..."></textarea>
             </div>
 
             <button type="button" class="btn btn-primary btn-predict" style="background:linear-gradient(135deg, var(--color-warning), #B45309);">

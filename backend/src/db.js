@@ -7,7 +7,8 @@ const pool = mariadb.createPool({
   password: process.env.DB_PASSWORD || 'student',
   database: process.env.DB_NAME || 'handel',
   connectionLimit: 5,
-  acquireTimeout: 10000
+  acquireTimeout: 10000,
+  bigIntAsNumber: true
 });
 
 module.exports = pool;

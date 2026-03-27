@@ -7,7 +7,7 @@
 <div style="max-width: 1200px; margin: 0 auto;">
     <div class="story-box fragment fade-up" data-fragment-index="0">
         <strong>Bevor du die SQL-Abfrage lernst:</strong> Ueberlege dir, wie das Ergebnis aussehen wird.
-        Was liefert die Datenbank zurueck, wenn du <em>nur Kategorien mit mehr als 2 Artikeln</em> abfragst?
+        Was liefert die Datenbank zurueck, wenn du <em>nur Reader mit mehr als 20 Zutrittsversuchen</em> abfragst?
     </div>
 
     <div class="prediction-container fragment fade-up" data-fragment-index="1" data-prediction="11-having">
@@ -17,19 +17,19 @@
             <div class="prediction-field">
                 <label>Welche Spalten wird das Ergebnis haben?</label>
                 <input type="text" name="pred-columns"
-                       placeholder="z.B. kategorie, anzahl">
+                       placeholder="z.B. tblReader_ReaderID, Anzahl">
             </div>
 
             <div class="prediction-field">
                 <label>Wie viele Zeilen wird das Ergebnis haben?</label>
                 <input type="number" name="pred-rows"
-                       placeholder="z.B. 1" min="0" max="1000">
+                       placeholder="z.B. 2" min="0" max="1000">
             </div>
 
             <div class="prediction-field">
                 <label>Beschreibe in eigenen Worten, was die Abfrage tun wird:</label>
                 <textarea name="pred-description"
-                          placeholder="z.B. Die Abfrage gruppiert nach Kategorie, zaehlt die Artikel pro Gruppe und zeigt nur Gruppen mit mehr als 2 Artikeln..."></textarea>
+                          placeholder="z.B. Die Abfrage gruppiert nach Reader, zaehlt die Zutrittsversuche pro Gruppe und zeigt nur Reader mit mehr als 20 Versuchen..."></textarea>
             </div>
 
             <button type="button" class="btn btn-primary btn-predict" style="background:linear-gradient(135deg, var(--color-warning), #B45309);">

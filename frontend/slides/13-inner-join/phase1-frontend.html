@@ -1,13 +1,12 @@
 <div class="section-header">
-    <div class="section-icon">🎯</div>
-    <h2>Aufgabe 12: Artikel mit Lieferant</h2>
+    <h2>Aufgabe 12: Chips mit Benutzernamen</h2>
     <div class="task-badge" style="margin-left:auto">Phase 1 — Anforderung</div>
 </div>
 
 <div class="story-box fragment fade-up" data-fragment-index="0">
-    <span class="story-character">Herr Weber:</span>
-    <em>"Zeige mir zu jedem Artikel den <span class="story-task">Namen des Lieferanten</span>
-    — ich muss wissen, woher unsere Ware kommt."</em>
+    <span class="story-character">Herr Nettmann:</span>
+    <em>"Zeige mir zu jedem Chip den <span class="story-task">Namen des Benutzers</span>
+    — ich muss wissen, wem welcher Chip gehoert."</em>
 </div>
 
 <div class="split-layout wide-left fragment fade-up" data-fragment-index="1" style="margin-top: 24px;">
@@ -17,53 +16,36 @@
             <span class="mock-erp-dot red"></span>
             <span class="mock-erp-dot yellow"></span>
             <span class="mock-erp-dot green"></span>
-            <span class="mock-erp-title">TechHandel ERP — Lieferantenzuordnung</span>
+            <span class="mock-erp-title">Autohaus Nettmann — Zutrittskontrolle — Chipzuordnung</span>
         </div>
         <div class="mock-erp-content">
             <div class="mock-erp-nav">
                 <span class="mock-erp-nav-item active">Zuordnung</span>
-                <span class="mock-erp-nav-item">Lieferanten</span>
+                <span class="mock-erp-nav-item">Benutzer</span>
                 <span class="mock-erp-nav-item">Export</span>
             </div>
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th class="hl-source" data-hl-group="artikel.bezeichnung">Bezeichnung</th>
-                        <th class="hl-source" data-hl-group="lieferanten.firmenname">Lieferant</th>
+                        <th class="hl-source" data-hl-group="chips.chipseriennr">ChipSerienNr</th>
+                        <th class="hl-source" data-hl-group="benutzer.nachname">Nachname</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Laptop ProBook 450</td>
-                        <td class="hl-source" data-hl-group="lieferanten.firmenname">TechDistri GmbH</td>
+                        <td class="hl-source" data-hl-group="chips.chipseriennr">01104A1CAAED</td>
+                        <td class="hl-source" data-hl-group="benutzer.nachname">Nettmann</td>
                     </tr>
                     <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Monitor UltraWide 34"</td>
-                        <td class="hl-source" data-hl-group="lieferanten.firmenname">TechDistri GmbH</td>
+                        <td class="hl-source" data-hl-group="chips.chipseriennr">01104A6DBF89</td>
+                        <td class="hl-source" data-hl-group="benutzer.nachname">Schmidt</td>
                     </tr>
                     <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Tastatur MechPro</td>
-                        <td class="hl-source" data-hl-group="lieferanten.firmenname">TechDistri GmbH</td>
+                        <td class="hl-source" data-hl-group="chips.chipseriennr">01104A3EE085</td>
+                        <td class="hl-source" data-hl-group="benutzer.nachname">Aydin</td>
                     </tr>
                     <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Schreibtisch FlexDesk</td>
-                        <td class="hl-source" data-hl-group="lieferanten.firmenname">MoebelPro KG</td>
-                    </tr>
-                    <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Buerostuhl ErgoSit</td>
-                        <td class="hl-source" data-hl-group="lieferanten.firmenname">MoebelPro KG</td>
-                    </tr>
-                    <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Druckerpapier A4 500Bl</td>
-                        <td class="hl-source" data-hl-group="lieferanten.firmenname">BueroWelt AG</td>
-                    </tr>
-                    <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Kugelschreiber 10er-Pack</td>
-                        <td class="hl-source" data-hl-group="lieferanten.firmenname">BueroWelt AG</td>
-                    </tr>
-                    <tr>
-                        <td class="hl-source" data-hl-group="artikel.bezeichnung">Webcam HD Pro</td>
-                        <td class="hl-source" data-hl-group="lieferanten.firmenname">TechDistri GmbH</td>
+                        <td class="hl-source" data-hl-group="chips.chipseriennr" colspan="2" style="text-align:center; font-style:italic; opacity:0.5;">... und 4 weitere</td>
                     </tr>
                 </tbody>
             </table>
@@ -76,68 +58,36 @@
             Welche Daten werden benoetigt?
         </div>
         <div class="data-model" style="margin-bottom:16px;">
-            <div class="data-model-header">artikel</div>
+            <div class="data-model-header">tblChips</div>
             <div class="data-model-columns">
                 <div class="data-model-column" style="opacity:0.4;">
                     <span class="data-model-pk">PK</span>
-                    <span class="data-model-colname">artikel_id</span>
+                    <span class="data-model-colname">ChipsID</span>
                     <span class="data-model-coltype">INT</span>
                 </div>
-                <div class="data-model-column hl-target" data-hl-group="artikel.bezeichnung">
-                    <span class="data-model-colname">bezeichnung</span>
-                    <span class="data-model-coltype">VARCHAR(100)</span>
+                <div class="data-model-column hl-target" data-hl-group="chips.chipseriennr">
+                    <span class="data-model-colname">ChipSerienNr</span>
+                    <span class="data-model-coltype">VARCHAR(14)</span>
                 </div>
-                <div class="data-model-column" style="opacity:0.4;">
-                    <span class="data-model-colname">kategorie</span>
-                    <span class="data-model-coltype">VARCHAR(50)</span>
-                </div>
-                <div class="data-model-column" style="opacity:0.4;">
-                    <span class="data-model-colname">einkaufspreis</span>
-                    <span class="data-model-coltype">DECIMAL(10,2)</span>
-                </div>
-                <div class="data-model-column" style="opacity:0.4;">
-                    <span class="data-model-colname">verkaufspreis</span>
-                    <span class="data-model-coltype">DECIMAL(10,2)</span>
-                </div>
-                <div class="data-model-column" style="opacity:0.4;">
-                    <span class="data-model-colname">lagerbestand</span>
-                    <span class="data-model-coltype">INT</span>
-                </div>
-                <div class="data-model-column hl-target" data-hl-group="artikel.lieferant_id" style="border-left:3px solid var(--color-primary);">
+                <div class="data-model-column hl-target" data-hl-group="chips.fk" style="border-left:3px solid var(--color-primary);">
                     <span class="data-model-fk">FK</span>
-                    <span class="data-model-colname">lieferant_id</span>
+                    <span class="data-model-colname">tblBenutzer_BenutzerID</span>
                     <span class="data-model-coltype">INT</span>
-                </div>
-                <div class="data-model-column" style="opacity:0.4;">
-                    <span class="data-model-colname">erstellt_am</span>
-                    <span class="data-model-coltype">DATE</span>
                 </div>
             </div>
         </div>
 
         <div class="data-model" style="margin-bottom:16px;">
-            <div class="data-model-header">lieferanten</div>
+            <div class="data-model-header">tblBenutzer</div>
             <div class="data-model-columns">
-                <div class="data-model-column hl-target" data-hl-group="lieferanten.lieferant_id" style="border-left:3px solid var(--color-primary);">
+                <div class="data-model-column hl-target" data-hl-group="benutzer.benutzerid" style="border-left:3px solid var(--color-primary);">
                     <span class="data-model-pk">PK</span>
-                    <span class="data-model-colname">lieferant_id</span>
+                    <span class="data-model-colname">BenutzerID</span>
                     <span class="data-model-coltype">INT</span>
                 </div>
-                <div class="data-model-column hl-target" data-hl-group="lieferanten.firmenname">
-                    <span class="data-model-colname">firmenname</span>
-                    <span class="data-model-coltype">VARCHAR(100)</span>
-                </div>
-                <div class="data-model-column" style="opacity:0.4;">
-                    <span class="data-model-colname">kontaktperson</span>
-                    <span class="data-model-coltype">VARCHAR(100)</span>
-                </div>
-                <div class="data-model-column" style="opacity:0.4;">
-                    <span class="data-model-colname">email</span>
-                    <span class="data-model-coltype">VARCHAR(100)</span>
-                </div>
-                <div class="data-model-column" style="opacity:0.4;">
-                    <span class="data-model-colname">land</span>
-                    <span class="data-model-coltype">VARCHAR(50)</span>
+                <div class="data-model-column hl-target" data-hl-group="benutzer.nachname">
+                    <span class="data-model-colname">Nachname</span>
+                    <span class="data-model-coltype">VARCHAR</span>
                 </div>
             </div>
         </div>
@@ -148,7 +98,7 @@
             </div>
             <div style="font-size:28px;">
                 Die Daten liegen in <strong>zwei verschiedenen Tabellen</strong> — verbunden ueber
-                <code>lieferant_id</code>. Wir muessen die Tabellen <strong>verknuepfen</strong>.
+                <code>tblBenutzer_BenutzerID</code>. Wir muessen die Tabellen <strong>verknuepfen</strong>.
             </div>
         </div>
     </div>
