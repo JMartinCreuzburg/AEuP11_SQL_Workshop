@@ -62,7 +62,8 @@
 
             <!-- SQL Topic 3: WHERE einfache Bedingung -->
             <section>
-                <section data-external-replace="slides/05-where-basic/phase1-frontend.html"></section>
+                <section data-external-replace="slides/05-where-basic/phase1-frontend.html" data-auto-animate></section>
+                <section data-external-replace="slides/05-where-basic/phase1-frontend2.html"></section>
                 <!-- <section data-external-replace="slides/04-where-basic/phase2-predict.html"></section> -->
                 <section data-external-replace="slides/05-where-basic/phase3-syntax.html"></section>
                 <section data-external-replace="slides/05-where-basic/phase4-console.html"></section>
@@ -120,16 +121,21 @@
             <section>
                 <section data-external-replace="slides/11-having/phase1-frontend.html"></section>
                 <!-- <section data-external-replace="slides/11-having/phase2-predict.html"></section> -->
-                <section data-external-replace="slides/11-having/phase3-syntax.html"></section>
                 <section data-external-replace="slides/11-having/phase4-console.html"></section>
+                <section data-external-replace="slides/11-having/phase3-syntax.html"></section>
             </section>
 
             <!-- SQL Topic 11: Unterabfragen (Subselect) -->
             <section>
                 <section data-external-replace="slides/12-subselect/phase1-frontend.html"></section>
                 <!-- <section data-external-replace="slides/12-subselect/phase2-predict.html"></section> -->
-                <section data-external-replace="slides/12-subselect/phase3-syntax.html"></section>
                 <section data-external-replace="slides/12-subselect/phase4-console.html"></section>
+                <section data-external-replace="slides/12-subselect/phase3-syntax.html"></section>
+            </ection>
+
+            <!-- DQL Ausführungsreihenfolge -->
+            <section>
+                <section data-external-replace="slides/13-dql-order/dql-ausfuehrungsreihenfolge.html"></section>
             </section>
 
             <!-- SQL Topic 12: INNER JOIN -->
@@ -159,6 +165,7 @@
 
     <!-- Reveal.js -->
     <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <!--<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes.js"></script>-->
     <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
 
     <!-- External slide loading plugin (inline, minimal) -->
@@ -192,6 +199,11 @@
     <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/lib/codemirror.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/mode/sql/sql.min.js"></script>
 
+    <!-- Data Model (central schema + renderer + plugin) -->
+    <script src="assets/js/data-model-schema.js"></script>
+    <script src="assets/js/data-model-renderer.js"></script>
+    <script src="assets/js/data-model-plugin.js"></script>
+
     <!-- Custom Components -->
     <script src="assets/js/sql-console.js"></script>
     <script src="assets/js/prediction.js"></script>
@@ -212,7 +224,7 @@
         transitionSpeed: 'default',
         backgroundTransition: 'fade',
         center: true,
-        plugins: [ExternalSlides, RevealHighlight],
+        plugins: [ExternalSlides, DataModelPlugin, RevealHighlight],
         slideNumber: false
     }).then(() => {
         initProgress();

@@ -1,21 +1,19 @@
-<div class="section-header">
-    <div class="task-badge" style="margin-left:auto">Phase 1 — Anforderung</div>
-</div>
-
 <div class="story-box">
-    <span class="story-character">Herr Nettmann:</span>
+    <span class="task-badge" style="margin-left:auto">Anforderung</span> <span class="story-character">Herr Nettmann:</span>
     <em>"Erstelle mir bitte eine <span class="story-task">vollstaendige Liste aller Benutzer</span>
     aus unserem System — mit allen verfuegbaren Informationen."</em>
 </div>
 
-<div class="split-layout wide-left fragment fade-up" data-fragment-index="0" style="margin-top: 24px;">
+<div class="fragment fade-up" data-fragment-index="0"
+     style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; gap:12px; margin-top:24px;">
+
     <!-- Mock ERP Frontend -->
     <div class="mock-erp">
         <div class="mock-erp-titlebar">
             <span class="mock-erp-dot red"></span>
             <span class="mock-erp-dot yellow"></span>
             <span class="mock-erp-dot green"></span>
-            <span class="mock-erp-title">Autohaus Nettmann — Zutrittskontrolle — Benutzerverwaltung</span>
+            <!-- <span class="mock-erp-title">Autohaus Nettmann — Zutrittskontrolle — Benutzerverwaltung</span> -->
         </div>
         <div class="mock-erp-content">
             <div class="mock-erp-nav">
@@ -52,33 +50,72 @@
     </div>
 
     <!-- Data Model -->
-    <div>
-        <div style="font-weight:700; font-size:28px; margin-bottom:12px; color:var(--color-primary);">
-            Welche Daten werden benoetigt?
-        </div>
-        <div class="data-model" style="margin-bottom:16px;">
-            <div class="data-model-header">tblBenutzer</div>
-            <div class="data-model-columns">
-                <div class="data-model-column hl-target" data-hl-group="tblBenutzer.BenutzerID">
-                    <span class="data-model-pk">PK</span>
-                    <span class="data-model-colname">BenutzerID</span>
-                    <span class="data-model-coltype">INT</span>
-                </div>
-                <div class="data-model-column hl-target" data-hl-group="tblBenutzer.Nachname">
-                    <span class="data-model-colname">Nachname</span>
-                    <span class="data-model-coltype">VARCHAR(45)</span>
-                </div>
-            </div>
+    <div style="grid-row: 1 / -1; display:flex; flex-direction:column; gap:12px; min-height:0;">
+        <div id="model-03-select-all"
+             data-include-model="tblBenutzer"
+             data-model-hl-prefix="tblBenutzer"
+             data-model-style="margin-bottom:16px;">
         </div>
 
-        <div class="card fragment fade-up" data-fragment-index="1" style="background:#EFF6FF; border-color:var(--color-primary);">
-            <div style="font-weight:700; color:var(--color-primary); font-size:28px; margin-bottom:8px;">
-                💡 Erkenntnis
-            </div>
-            <div style="font-size:28px;">
-                Wir brauchen <strong>alle Spalten</strong> und <strong>alle Zeilen</strong>
-                aus der Tabelle <code>tblBenutzer</code>.
-            </div>
+        <!-- Result area (initially hidden, shown after query execution) -->
+        <div id="result-03-select-all" class="console-result" style="display:none; flex:1; overflow-y:auto; position:relative;">
         </div>
+        <div class="console-prediction"></div>
+        <div class="console-comparison" style="display:none"></div>
     </div>
+
+    <!-- SQL Console -->
+    <div class="fragment fade-up" data-fragment-index="1"
+         style="display:contents;">
+    <div class="console-container" data-sql-console data-task-id="03-select-all"
+         data-result-target="#result-03-select-all"
+         data-hide-on-result="#model-03-select-all"
+         style="grid-column: 1 / -1;">
+        <div class="console-header" style="padding:6px 16px;">
+            <span class="console-header-icon">⌨️</span>
+            <span>SQL-Konsole — Datenbank: rfidv5</span>
+        </div>
+        <div class="console-editor-wrap">
+            <textarea>
+SELECT </textarea>
+        </div>
+        <div class="console-actions" style="padding:6px 16px;">
+            <button class="btn btn-primary btn-execute">
+                ▶ SQL ausfuehren
+            </button>
+        </div>
+        <div class="console-prediction"></div>
+        <div class="console-comparison" style="display:none"></div>
+    </div>
+    </div>
+
 </div>
+
+<script>
+(function() {
+    Reveal.on('fragmentshown', function(event) {
+        if (event.fragment.querySelector('.mock-erp') ||
+            event.fragment.closest('[data-fragment-index="0"]')) {
+            var box = document.getElementById('story-box-11');
+            if (box) {
+                box.style.fontSize = '24px';
+                box.style.padding = '12px 24px';
+                box.style.marginBottom = '6px';
+                box.style.lineHeight = '1.4';
+            }
+        }
+    });
+    Reveal.on('fragmenthidden', function(event) {
+        if (event.fragment.querySelector('.mock-erp') ||
+            event.fragment.closest('[data-fragment-index="0"]')) {
+            var box = document.getElementById('story-box-11');
+            if (box) {
+                box.style.fontSize = '';
+                box.style.padding = '';
+                box.style.marginBottom = '';
+                box.style.lineHeight = '';
+            }
+        }
+    });
+})();
+</script>

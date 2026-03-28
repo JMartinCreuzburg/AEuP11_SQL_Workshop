@@ -113,9 +113,18 @@ function initConsolesOnCurrentSlide() {
     });
 }
 
+function getResultDiv(container) {
+    const target = container.dataset.resultTarget;
+    if (target) {
+        const slide = Reveal.getCurrentSlide();
+        return (slide && slide.querySelector(target)) || container.querySelector('.console-result');
+    }
+    return container.querySelector('.console-result');
+}
+
 async function executeQuery(container, cm) {
     const sql = cm.getValue().trim();
-    const resultDiv = container.querySelector('.console-result');
+    const resultDiv = getResultDiv(container);
     const solBtn = container.querySelector('.btn-solution');
 
     if (!sql) {
@@ -123,6 +132,8 @@ async function executeQuery(container, cm) {
         return;
     }
 
+    // Ensure result div is visible (may be initially hidden for external targets)
+    resultDiv.style.display = '';
     resultDiv.innerHTML = '<div style="display:flex;align-items:center;gap:12px"><span class="spinner"></span> Abfrage wird ausgefuehrt...</div>';
 
     try {
@@ -166,6 +177,33 @@ async function executeQuery(container, cm) {
 
         resultDiv.innerHTML = html;
 
+        // Toggle: hide model, show result with close button
+        const hideTarget = container.dataset.hideOnResult;
+        if (hideTarget) {
+            const slide = Reveal.getCurrentSlide();
+            if (slide) {
+                const modelEl = slide.querySelector(hideTarget);
+                if (modelEl) {
+                    modelEl.style.display = 'none';
+                    resultDiv.style.display = '';
+
+                    // Add close button if not already present
+                    if (!resultDiv.querySelector('.btn-close-result')) {
+                        const closeBtn = document.createElement('button');
+                        closeBtn.className = 'btn-close-result';
+                        closeBtn.textContent = '\u2715 Ergebnis schliessen';
+                        closeBtn.style.cssText = 'position:absolute;top:8px;right:8px;background:#EF4444;color:#fff;border:none;border-radius:4px;padding:4px 12px;cursor:pointer;font-size:16px;z-index:1;';
+                        closeBtn.addEventListener('click', function() {
+                            resultDiv.style.display = 'none';
+                            resultDiv.innerHTML = '';
+                            modelEl.style.display = '';
+                        });
+                        resultDiv.appendChild(closeBtn);
+                    }
+                }
+            }
+        }
+
         // Show solution button
         if (solBtn) solBtn.style.display = 'inline-flex';
 
@@ -183,7 +221,10 @@ async function executeQuery(container, cm) {
 
 function showPredictionComparison(container, data) {
     const taskId = container.dataset.taskId;
-    const predDiv = container.querySelector('.console-prediction');
+    const target = container.dataset.resultTarget;
+    const slide = Reveal.getCurrentSlide();
+    const scope = (target && slide) ? slide : container;
+    const predDiv = scope.querySelector('.console-prediction');
     if (!predDiv) return;
 
     const stored = sessionStorage.getItem(`prediction-${taskId}`);

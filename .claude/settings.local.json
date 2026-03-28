@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/mcj/.claude/skills/skills/**)",
+      "Read(//c/Users/mcj/.claude/skills/skills/template/**)"
+    ]
+  }
+}

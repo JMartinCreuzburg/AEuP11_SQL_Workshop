@@ -9,14 +9,14 @@
     <div class="card" style="text-align:center; padding: 48px; margin-bottom: 32px;">
         <div style="font-size: 52px; font-family: var(--font-code); line-height: 1.8; letter-spacing: 0.02em;">
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="7" style="font-size:52px;">SELECT</span>
-            <span class="fragment fade-in sql-column" data-fragment-index="8" style="font-size:52px;"> tblChips_ChipsID</span><span class="fragment fade-in sql-comma" data-fragment-index="8" style="font-size:52px;">,</span>
-            <span class="fragment fade-in sql-function" data-fragment-index="8" data-exec-step="select-cols" style="font-size:52px;"> COUNT(*) AS Anzahl</span>
+            <span class="fragment fade-in sql-column" data-fragment-index="8" style="font-size:52px;"> Spalte1</span><span class="fragment fade-in sql-comma" data-fragment-index="8" style="font-size:52px;">,</span>
+            <span class="fragment fade-in sql-function" data-fragment-index="8" data-exec-step="select-cols" style="font-size:52px;"> COUNT(*) AS Alias</span>
             <br>
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="3" style="font-size:52px;">FROM</span>
-            <span class="fragment fly-in-right sql-table" data-fragment-index="4" data-exec-step="from" style="font-size:52px;"> tblZutrittsversuche</span>
+            <span class="fragment fly-in-right sql-table" data-fragment-index="4" data-exec-step="from" style="font-size:52px;"> Tabelle</span>
             <br>
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="5" style="font-size:52px;">GROUP BY</span>
-            <span class="fragment fade-in sql-column" data-fragment-index="5" data-exec-step="groupby" style="font-size:52px;"> tblChips_ChipsID</span>
+            <span class="fragment fade-in sql-column" data-fragment-index="5" data-exec-step="groupby" style="font-size:52px;"> Spalte1</span>
             <br>
             <span class="fragment fly-in-left sql-keyword" data-fragment-index="6" style="font-size:52px;">HAVING</span>
             <span class="fragment fade-in sql-function" data-fragment-index="6" style="font-size:52px;"> COUNT(*)</span>
@@ -25,10 +25,10 @@
             <span class="fragment fly-in-right" data-fragment-index="0" style="font-size:52px; color:#DC2626;">&nbsp;&nbsp;(</span><span class="fragment fade-in sql-keyword" data-fragment-index="0" style="font-size:52px;">SELECT</span>
             <span class="fragment fade-in sql-function" data-fragment-index="1" style="font-size:52px;"> COUNT(*)</span>
             <span class="fragment fade-in sql-keyword" data-fragment-index="1" style="font-size:52px;"> FROM</span>
-            <span class="fragment fade-in sql-table" data-fragment-index="1" style="font-size:52px;"> tblZutrittsversuche</span>
+            <span class="fragment fade-in sql-table" data-fragment-index="1" style="font-size:52px;"> Tabelle</span>
             <br>
             <span class="fragment fade-in sql-keyword" data-fragment-index="1" style="font-size:52px;">&nbsp;&nbsp;&nbsp;WHERE</span>
-            <span class="fragment fade-in sql-column" data-fragment-index="1" style="font-size:52px;"> tblChips_ChipsID = 4</span><span class="fragment fly-in-left" data-fragment-index="2" style="font-size:52px; color:#DC2626;">)</span><span class="fragment fade-in sql-semicolon" data-fragment-index="9" data-exec-step="result" style="font-size:52px;">;</span>
+            <span class="fragment fade-in sql-column" data-fragment-index="1" style="font-size:52px;"> Spalte1 = 4</span><span class="fragment fly-in-left" data-fragment-index="2" style="font-size:52px; color:#DC2626;">)</span><span class="fragment fade-in sql-semicolon" data-fragment-index="9" data-exec-step="result" style="font-size:52px;">;</span>
         </div>
     </div>
 
