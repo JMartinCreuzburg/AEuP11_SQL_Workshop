@@ -1,15 +1,10 @@
-<div class="section-header">
-    <h2>Aufgabe 10: Vielgenutzte Chips</h2>
-    <div class="task-badge" style="margin-left:auto">Phase 1 — Anforderung</div>
-</div>
-
-<div class="story-box">
-    <span class="story-character">Herr Nettmann:</span>
+<div data-id="story-box" class="story-box" style="font-size: 30px;">
+    <span class="task-badge" style="margin-left:auto">Anforderung 10</span> <span class="story-character">Herr Nettmann:</span>
     <em>"Welche Chips wurden besonders haeufig genutzt? Zeige mir nur die Chips mit
     <span class="story-task">mehr als 20 Zutrittsversuchen</span>."</em>
 </div>
 
-<div class="split-layout wide-left fragment fade-up" data-fragment-index="0" style="margin-top: 24px;">
+<div style="display:grid; grid-template-columns:2fr 3fr; grid-template-rows:auto auto; gap:12px; margin-top:24px;">
     <!-- Mock ERP Frontend -->
     <div class="mock-erp">
         <div class="mock-erp-titlebar">
@@ -57,26 +52,45 @@
     </div>
 
     <!-- Data Model -->
-    <div>
+    <div style="grid-row: 1 / -1; display:flex; flex-direction:column; gap:12px; min-height:0;">
         <div style="font-weight:700; font-size:28px; margin-bottom:12px; color:var(--color-primary);">
-            Das Problem
+            Welche Daten werden benoetigt?
         </div>
-        <div class="card" style="margin-bottom:16px; font-size:28px;">
-            Mit <code>GROUP BY</code> koennen wir Gruppen bilden und zaehlen.<br>
-            Aber wie <strong>filtern</strong> wir danach?
-        </div>
+        <div id="model-11-having"
+             data-include-model="tblZutrittsversuche"
+             data-model-hl-map='{"ZutrittsversuchID":"zutritt.id","Zeitstempel":"zutritt.zeitstempel","tblChips_ChipsID":"zutritt.chip","Ergebnis":"zutritt.ergebnis","DB_User":"zutritt.dbuser"}'
+             data-model-accent="Ergebnis"
+             data-model-style="margin-bottom:16px;"></div>
 
-        <div class="card" style="margin-bottom:16px; font-size:28px; border-left:3px solid var(--color-error);">
-            <code>WHERE</code> funktioniert hier <strong>nicht</strong> — denn die Gruppen existieren erst <em>nach</em> dem Gruppieren.
+       <!-- Result area (initially hidden, shown after query execution) -->
+        <div id="result-11-having" class="console-result" style="display:none; flex:1; overflow-y:auto; position:relative;">
         </div>
+        <div class="console-prediction"></div>
+        <div class="console-comparison" style="display:none"></div>
+    </div>
 
-        <!--<div class="card fragment fade-up" data-fragment-index="1" style="background:#EFF6FF; border-color:var(--color-primary);">
-            <div style="font-weight:700; color:var(--color-primary); font-size:28px; margin-bottom:8px;">
-                Erkenntnis
-            </div>
-            <div style="font-size:28px;">
-                <strong>WHERE</strong> filtert Zeilen, <strong>HAVING</strong> filtert Gruppen.
-            </div>
-        </div>-->
+    <!-- SQL Console -->
+    <div class="fragment fade-up" data-fragment-index="1"
+         style="display:contents;">
+    <div class="console-container" data-sql-console data-task-id="11-having"
+         data-result-target="#result-11-having"
+         data-hide-on-result="#model-11-having"
+         style="grid-column: 1 / -1;">
+        <div class="console-header" style="padding:6px 16px;">
+            <span class="console-header-icon">⌨️</span>
+            <span>SQL-Konsole — Datenbank: rfidv5</span>
+        </div>
+        <div class="console-editor-wrap">
+            <textarea>
+SELECT </textarea>
+        </div>
+        <div class="console-actions" style="padding:6px 16px;">
+            <button class="btn btn-primary btn-execute">
+                ▶ SQL ausfuehren
+            </button>
+        </div>
+        <div class="console-prediction"></div>
+        <!--<div class="console-comparison" style="display:none"></div>-->
+    </div>
     </div>
 </div>

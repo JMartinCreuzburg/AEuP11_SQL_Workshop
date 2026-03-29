@@ -24,7 +24,7 @@ window.DATA_MODEL_SCHEMA = {
             { name: 'ZutrittsversuchID', type: 'INT',         pk: true  },
             { name: 'Zeitstempel',       type: 'TIMESTAMP',   pk: false },
             { name: 'tblChips_ChipsID',  type: 'INT',         pk: false, fk: true },
-            { name: 'tblReader_ReaderID',type: 'INT',         pk: false, fk: true },
+            //{ name: 'tblReader_ReaderID',type: 'INT',         pk: false, fk: true },
             { name: 'Ergebnis',          type: 'VARCHAR(50)', pk: false },
             { name: 'DB_User',           type: 'VARCHAR(50)', pk: false }
         ]

@@ -1,11 +1,10 @@
-<div class="story-box">
-    <span class="task-badge" style="margin-left:auto">Anforderung</span> <span class="story-character">Herr Nettmann:</span>
+<div data-id="story-box" class="story-box" style="font-size: 30px;">
+    <span class="task-badge" style="margin-left:auto">Anforderung 2</span> <span class="story-character">Herr Nettmann:</span>
     <em>"Zeige mir eine <span class="story-task">Uebersicht aller Chips</span>
     — aber nur die ChipsID und die Seriennummer."</em>
 </div>
 
-<div class="fragment fade-up" data-fragment-index="0"
-     style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; gap:12px; margin-top:24px;">
+<div style="display:grid; grid-template-columns:2fr 4fr; grid-template-rows:auto auto; gap:12px; margin-top:24px;">
 
     <!-- Mock ERP Frontend -->
     <div class="mock-erp">
@@ -51,8 +50,6 @@
             </table>
         </div>
     </div>
-
-    <!-- Data Model -->
     <div style="grid-row: 1 / -1; display:flex; flex-direction:column; gap:12px; min-height:0;">
         <div id="model-04-select-columns"
              data-include-model="tblChips"
@@ -60,10 +57,11 @@
              data-model-dim="tblBenutzer_BenutzerID"
              data-model-style="margin-bottom:16px;">
         </div>
+    <!-- Data Model -->
+    
 
         <!-- Result area (initially hidden, shown after query execution) -->
-        <div id="result-04-select-columns" class="console-result" style="display:none; flex:1; overflow-y:auto; position:relative;">
-        </div>
+        <div id="result-04-select-columns" class="console-result" style="display:none; flex:1; overflow-y:auto; position:relative;"></div>
         <div class="console-prediction"></div>
         <div class="console-comparison" style="display:none"></div>
     </div>
@@ -71,16 +69,16 @@
     <!-- SQL Console -->
     <div class="fragment fade-up" data-fragment-index="1"
          style="display:contents;">
-    <div class="console-container" data-sql-console data-task-id="04-select-columns"
-         data-result-target="#result-04-select-columns"
-         data-hide-on-result="#model-04-select-columns"
-         style="grid-column: 1 / -1;">
-        <div class="console-header" style="padding:6px 16px;">
-            <span class="console-header-icon">⌨️</span>
-            <span>SQL-Konsole — Datenbank: rfidv5</span>
-        </div>
+        <div class="console-container" data-sql-console data-task-id="04-select-columns"
+            data-result-target="#result-04-select-columns"
+            data-hide-on-result="#model-04-select-columns"
+            style="grid-column: 1 / -1;">
+            <div class="console-header" style="padding:6px 16px;">
+                <span class="console-header-icon">⌨️</span>
+                <span>SQL-Konsole — Datenbank: rfidv5</span>
+            </div>
         <div class="console-editor-wrap">
-            <textarea>
+                <textarea>
 SELECT </textarea>
         </div>
         <div class="console-actions" style="padding:6px 16px;">

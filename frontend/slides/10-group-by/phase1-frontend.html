@@ -1,15 +1,10 @@
-<div class="section-header">
-    <h2>Aufgabe 9: Zutritte pro Ergebnis</h2>
-    <div class="task-badge" style="margin-left:auto">Phase 1 — Anforderung</div>
-</div>
-
-<div class="story-box">
-    <span class="story-character">Herr Nettmann:</span>
+<div data-id="story-box" class="story-box" style="font-size: 30px;">
+    <span class="task-badge" style="margin-left:auto">Anforderung 9</span> <span class="story-character">Herr Nettmann:</span>
     <em>"Wie viele Zutritte waren erfolgreich und wie viele wurden abgelehnt?
     Ich brauche die <span class="story-task">Aufschluesselung</span>."</em>
 </div>
 
-<div class="split-layout wide-left fragment fade-up" data-fragment-index="0" style="margin-top: 24px;">
+<div style="display:grid; grid-template-columns:2fr 3fr; grid-template-rows:auto auto; gap:12px; margin-top:24px;">
     <!-- Mock ERP Frontend -->
     <div class="mock-erp">
         <div class="mock-erp-titlebar">
@@ -25,22 +20,22 @@
                 <span class="mock-erp-nav-item">Export</span>
             </div>
             <div style="padding:20px;">
-                <div style="font-size:20px; font-weight:600; margin-bottom:16px; color:var(--color-text-light);">Zutritte pro Ergebnis</div>
-                <table class="data-table" style="font-size:22px; width:100%;">
+                <div style="font-size:35px; font-weight:600; margin-bottom:16px; color:var(--color-text-light);">Zutritte pro Ergebnis</div>
+                <table class="data-table" style="font-size:35px; width:100%;">
                     <thead>
                         <tr>
-                            <th style="font-size:22px; padding:8px 16px;">Ergebnis</th>
-                            <th style="font-size:22px; padding:8px 16px;">Anzahl</th>
+                            <th style="font-size:35px; padding:8px 16px;">Ergebnis</th>
+                            <th style="font-size:35px; padding:8px 16px;">Anzahl</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td style="font-size:22px; padding:6px 16px;">gestattet</td>
-                            <td style="font-size:22px; padding:6px 16px;">?</td>
+                            <td style="font-size:35px; padding:6px 16px;">gestattet</td>
+                            <td style="font-size:35px; padding:6px 16px;">?</td>
                         </tr>
                         <tr>
-                            <td style="font-size:22px; padding:6px 16px;">abgelehnt</td>
-                            <td style="font-size:22px; padding:6px 16px;">?</td>
+                            <td style="font-size:35px; padding:6px 16px;">abgelehnt</td>
+                            <td style="font-size:35px; padding:6px 16px;">?</td>
                         </tr>
                     </tbody>
                 </table>
@@ -49,22 +44,45 @@
     </div>
 
     <!-- Data Model -->
-    <div>
+    <div style="grid-row: 1 / -1; display:flex; flex-direction:column; gap:12px; min-height:0;">
         <div style="font-weight:700; font-size:28px; margin-bottom:12px; color:var(--color-primary);">
             Welche Daten werden benoetigt?
         </div>
-        <div data-include-model="tblZutrittsversuche"
+        <div id="model-10-group-by"
+             data-include-model="tblZutrittsversuche"
              data-model-hl-map='{"ZutrittsversuchID":"zutritt.id","Zeitstempel":"zutritt.zeitstempel","tblChips_ChipsID":"zutritt.chip","Ergebnis":"zutritt.ergebnis","DB_User":"zutritt.dbuser"}'
              data-model-accent="Ergebnis"
              data-model-style="margin-bottom:16px;"></div>
 
-        <!--<div class="card fragment fade-up" data-fragment-index="1" style="background:#EFF6FF; border-color:var(--color-primary);">
-            <div style="font-weight:700; color:var(--color-primary); font-size:28px; margin-bottom:8px;">
-                Erkenntnis
-            </div>
-            <div style="font-size:28px;">
-                Wir muessen die Zutrittsversuche nach <strong>Ergebnis gruppieren</strong> und zaehlen.
-            </div>
-        </div>-->
+       <!-- Result area (initially hidden, shown after query execution) -->
+        <div id="result-10-group-by" class="console-result" style="display:none; flex:1; overflow-y:auto; position:relative;">
+        </div>
+        <div class="console-prediction"></div>
+        <div class="console-comparison" style="display:none"></div>
+    </div>
+
+    <!-- SQL Console -->
+    <div class="fragment fade-up" data-fragment-index="1"
+         style="display:contents;">
+    <div class="console-container" data-sql-console data-task-id="10-group-by"
+         data-result-target="#result-10-group-by"
+         data-hide-on-result="#model-10-group-by"
+         style="grid-column: 1 / -1;">
+        <div class="console-header" style="padding:6px 16px;">
+            <span class="console-header-icon">⌨️</span>
+            <span>SQL-Konsole — Datenbank: rfidv5</span>
+        </div>
+        <div class="console-editor-wrap">
+            <textarea>
+SELECT </textarea>
+        </div>
+        <div class="console-actions" style="padding:6px 16px;">
+            <button class="btn btn-primary btn-execute">
+                ▶ SQL ausfuehren
+            </button>
+        </div>
+        <div class="console-prediction"></div>
+        <!--<div class="console-comparison" style="display:none"></div>-->
+    </div>
     </div>
 </div>

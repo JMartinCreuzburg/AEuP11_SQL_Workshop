@@ -151,6 +151,28 @@ async function executeQuery(container, cm) {
                     <strong>${data.error || 'Fehler'}</strong><br>
                     ${escapeHtml(data.message)}
                 </div>`;
+            const hideTargetErr = container.dataset.hideOnResult;
+            if (hideTargetErr) {
+                const slide = Reveal.getCurrentSlide();
+                if (slide) {
+                    const modelEl = slide.querySelector(hideTargetErr);
+                    if (modelEl) {
+                        modelEl.style.display = 'none';
+                        if (!resultDiv.querySelector('.btn-close-result')) {
+                            const closeBtn = document.createElement('button');
+                            closeBtn.className = 'btn-close-result';
+                            closeBtn.textContent = '\u2715 Schliessen';
+                            closeBtn.style.cssText = 'position:absolute;top:8px;right:8px;background:#EF4444;color:#fff;border:none;border-radius:4px;padding:4px 12px;cursor:pointer;font-size:16px;z-index:1;';
+                            closeBtn.addEventListener('click', function() {
+                                resultDiv.style.display = 'none';
+                                resultDiv.innerHTML = '';
+                                modelEl.style.display = '';
+                            });
+                            resultDiv.appendChild(closeBtn);
+                        }
+                    }
+                }
+            }
             return;
         }
 
